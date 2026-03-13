@@ -1,3 +1,60 @@
+i have another idea, how about analyse this repo using claude-code and then creating a userscript that add a visual keyboard to 10f website and all internet website, 
+ make two userscript variant, 
+ variant 1 : work only on 10f fingers and similar website, but mainly 10f fingers , and it add a new button https://10fastfingers.com/typing-test/english#panel4 , that dispaly a keyboard and add a checkbox to make it dragable , and ability to custominze keyboard layout and color inside the panel
+
+ variant 2 : userscript add a resizable keyboard on every page with hub like style that display current typing speed inpsired from this userscript : "github.com/wRadion/10FFLiveWPMScript"
+
+ ---
+Analyse de la Licence GNU GPL v2
+Bonjour Mohamed-Aymane ! Cette licence est la GNU General Public License version 2 (GPL v2), une licence open source "copyleft" créée par la Free Software Foundation (FSF) en 1991. Elle garantit les quatre libertés fondamentales du logiciel libre : exécuter, étudier, redistribuer et modifier le code. Contrairement aux licences permissives (comme MIT), la GPL impose que toute œuvre dérivée reste sous GPL (obligation de partage du code source).
+
+Permissions clés pour ton cas (fork GitHub + modifications)
+Section 2 : Tu peux librement modifier le code (créer un "work based on the Program"). C'est parfait pour ton fork !
+
+Conditions obligatoires lors de la redistribution (GitHub, etc.) :
+
+Obligation	Détails
+Notices de modification (2a)	Ajoute des commentaires visibles dans les fichiers modifiés : "Modifié par [Ton nom] le [date]".
+Licence entière (2b)	Ton fork doit rester sous GPL v2 (ou version ultérieure si autorisé). Fournis le code source complet à quiconque reçoit ton code.
+Avertissement interactif (2c)	Si le programme est interactif, affiche un message avec copyright, absence de garantie et lien vers la GPL.
+Source code (Section 3)	Distribue le code source avec les binaires, ou offre-le gratuitement (ex. via GitHub).
+Fork GitHub : Totalement autorisé (Section 1). Ton repo fork hérite automatiquement de la GPL.
+
+Ce que tu NE peux PAS faire
+Changer la licence (ex. passer à MIT ou propriétaire) : Toute distribution doit rester GPL (Section 4).
+
+Ajouter des restrictions (Section 6).
+
+Distribuer sans source code (sauf exceptions précises).
+
+Comment appliquer à ton nouveau programme (section "How to Apply")
+Ajoute ceci en haut de chaque fichier source modifié :
+
+text
+NomDuProgramme version X, Copyright (C) 2026 Mohamed-Aymane ACHEGHNED
+
+Ce programme est un logiciel libre ; vous pouvez le redistribuer ou le modifier suivant les termes de la GNU General Public License telle que publiée par la Free Software Foundation ; soit la version 2 de la License, ou (à votre option) toute version ultérieure.
+
+Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS AUCUNE GARANTIE, sans même la garantie marchande ou d'adéquation à un usage particulier. Consultez la GNU General Public License pour plus de détails.
+
+Vous devez avoir reçu une copie de la GNU General Public License avec ce programme ; si ce n'est pas le cas, écrivez à la Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+Exemple pour un programme interactif (au démarrage) :
+
+text
+MonProgramme v1.0, Copyright (C) 2026 Mohamed-Aymane ACHEGHNED
+Ce logiciel est fourni SANS GARANTIE ; tapez 'warranty' pour détails. Logiciel libre sous GPL ; tapez 'license' pour conditions.
+Résumé pour tes modifications
+Étape	Action
+1. Modifier	Librement dans ton fork.
+2. Commit	Ajoute notices de changement + copyright personnel.
+3. Push GitHub	Le repo reste GPL v2 ; source publique.
+4. Distribuer	Fournis GPL complète + source.
+Tu es 100% autorisé à modifier et redistribuer via GitHub, tant que tu respectes ces règles. C'est conçu pour ça ! Sources officielles : GNU.org GPL v2.
+
+As-tu des détails sur le projet (langage, type de mods) pour que je t'aide à générer les notices exactes ?
+ ---
+
+
 # NohBoard
 
 NohBoard is a keyboard visualization program. I know certain applications already exist that do just this, display your keyboard on-screen. And even more probably. However, so far I have found none that were both free and easy to use. That's where this program came in, I made it to be free and easy to use, without any fancy graphics, and easily capturable (possibly with chroma key). Furthermore, it's very customizable.
