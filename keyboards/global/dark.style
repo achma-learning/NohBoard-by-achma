@@ -15,8 +15,8 @@
       "BackgroundImageFileName": null,
       "Font": {
         "FontFamily": "Segoe UI",
-        "Size": 10,
-        "Style": 0
+        "Size": 10.5,
+        "Style": 1
       },
       "Outline": {
         "Blue": 68,
@@ -40,8 +40,8 @@
       "BackgroundImageFileName": null,
       "Font": {
         "FontFamily": "Segoe UI",
-        "Size": 10,
-        "Style": 0
+        "Size": 10.5,
+        "Style": 1
       },
       "Outline": {
         "Blue": 247,

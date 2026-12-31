@@ -15,8 +15,8 @@
       "BackgroundImageFileName": null,
       "Font": {
         "FontFamily": "Segoe UI",
-        "Size": 9.5,
-        "Style": 0
+        "Size": 10.5,
+        "Style": 1
       },
       "Outline": {
         "Blue": 56,
@@ -40,8 +40,8 @@
       "BackgroundImageFileName": null,
       "Font": {
         "FontFamily": "Segoe UI",
-        "Size": 9.5,
-        "Style": 0
+        "Size": 10.5,
+        "Style": 1
       },
       "Outline": {
         "Blue": 247,
@@ -123,6 +123,510 @@
             "Blue": 255,
             "Green": 255,
             "Red": 255
+          }
+        }
+      }
+    },
+    {
+      "Key": 10,
+      "Value": {
+        "__type": "KeyStyle",
+        "Loose": {
+          "Background": {
+            "Blue": 30,
+            "Green": 27,
+            "Red": 27
+          },
+          "BackgroundImageFileName": null,
+          "Font": {
+            "FontFamily": "Segoe UI",
+            "Size": 8.5,
+            "Style": 1
+          },
+          "Outline": {
+            "Blue": 56,
+            "Green": 50,
+            "Red": 50
+          },
+          "OutlineWidth": 1,
+          "ShowOutline": true,
+          "Text": {
+            "Blue": 252,
+            "Green": 250,
+            "Red": 250
+          }
+        },
+        "Pressed": {
+          "Background": {
+            "Blue": 247,
+            "Green": 245,
+            "Red": 245
+          },
+          "BackgroundImageFileName": null,
+          "Font": {
+            "FontFamily": "Segoe UI",
+            "Size": 8.5,
+            "Style": 1
+          },
+          "Outline": {
+            "Blue": 247,
+            "Green": 245,
+            "Red": 245
+          },
+          "OutlineWidth": 1,
+          "ShowOutline": true,
+          "Text": {
+            "Blue": 20,
+            "Green": 18,
+            "Red": 18
+          }
+        }
+      }
+    },
+    {
+      "Key": 11,
+      "Value": {
+        "__type": "KeyStyle",
+        "Loose": {
+          "Background": {
+            "Blue": 30,
+            "Green": 27,
+            "Red": 27
+          },
+          "BackgroundImageFileName": null,
+          "Font": {
+            "FontFamily": "Segoe UI",
+            "Size": 8.5,
+            "Style": 1
+          },
+          "Outline": {
+            "Blue": 56,
+            "Green": 50,
+            "Red": 50
+          },
+          "OutlineWidth": 1,
+          "ShowOutline": true,
+          "Text": {
+            "Blue": 252,
+            "Green": 250,
+            "Red": 250
+          }
+        },
+        "Pressed": {
+          "Background": {
+            "Blue": 247,
+            "Green": 245,
+            "Red": 245
+          },
+          "BackgroundImageFileName": null,
+          "Font": {
+            "FontFamily": "Segoe UI",
+            "Size": 8.5,
+            "Style": 1
+          },
+          "Outline": {
+            "Blue": 247,
+            "Green": 245,
+            "Red": 245
+          },
+          "OutlineWidth": 1,
+          "ShowOutline": true,
+          "Text": {
+            "Blue": 20,
+            "Green": 18,
+            "Red": 18
+          }
+        }
+      }
+    },
+    {
+      "Key": 12,
+      "Value": {
+        "__type": "KeyStyle",
+        "Loose": {
+          "Background": {
+            "Blue": 30,
+            "Green": 27,
+            "Red": 27
+          },
+          "BackgroundImageFileName": null,
+          "Font": {
+            "FontFamily": "Segoe UI",
+            "Size": 8.5,
+            "Style": 1
+          },
+          "Outline": {
+            "Blue": 56,
+            "Green": 50,
+            "Red": 50
+          },
+          "OutlineWidth": 1,
+          "ShowOutline": true,
+          "Text": {
+            "Blue": 252,
+            "Green": 250,
+            "Red": 250
+          }
+        },
+        "Pressed": {
+          "Background": {
+            "Blue": 247,
+            "Green": 245,
+            "Red": 245
+          },
+          "BackgroundImageFileName": null,
+          "Font": {
+            "FontFamily": "Segoe UI",
+            "Size": 8.5,
+            "Style": 1
+          },
+          "Outline": {
+            "Blue": 247,
+            "Green": 245,
+            "Red": 245
+          },
+          "OutlineWidth": 1,
+          "ShowOutline": true,
+          "Text": {
+            "Blue": 20,
+            "Green": 18,
+            "Red": 18
+          }
+        }
+      }
+    },
+    {
+      "Key": 13,
+      "Value": {
+        "__type": "KeyStyle",
+        "Loose": {
+          "Background": {
+            "Blue": 30,
+            "Green": 27,
+            "Red": 27
+          },
+          "BackgroundImageFileName": null,
+          "Font": {
+            "FontFamily": "Segoe UI",
+            "Size": 8.5,
+            "Style": 1
+          },
+          "Outline": {
+            "Blue": 56,
+            "Green": 50,
+            "Red": 50
+          },
+          "OutlineWidth": 1,
+          "ShowOutline": true,
+          "Text": {
+            "Blue": 252,
+            "Green": 250,
+            "Red": 250
+          }
+        },
+        "Pressed": {
+          "Background": {
+            "Blue": 247,
+            "Green": 245,
+            "Red": 245
+          },
+          "BackgroundImageFileName": null,
+          "Font": {
+            "FontFamily": "Segoe UI",
+            "Size": 8.5,
+            "Style": 1
+          },
+          "Outline": {
+            "Blue": 247,
+            "Green": 245,
+            "Red": 245
+          },
+          "OutlineWidth": 1,
+          "ShowOutline": true,
+          "Text": {
+            "Blue": 20,
+            "Green": 18,
+            "Red": 18
+          }
+        }
+      }
+    },
+    {
+      "Key": 14,
+      "Value": {
+        "__type": "KeyStyle",
+        "Loose": {
+          "Background": {
+            "Blue": 30,
+            "Green": 27,
+            "Red": 27
+          },
+          "BackgroundImageFileName": null,
+          "Font": {
+            "FontFamily": "Segoe UI",
+            "Size": 8.5,
+            "Style": 1
+          },
+          "Outline": {
+            "Blue": 56,
+            "Green": 50,
+            "Red": 50
+          },
+          "OutlineWidth": 1,
+          "ShowOutline": true,
+          "Text": {
+            "Blue": 252,
+            "Green": 250,
+            "Red": 250
+          }
+        },
+        "Pressed": {
+          "Background": {
+            "Blue": 247,
+            "Green": 245,
+            "Red": 245
+          },
+          "BackgroundImageFileName": null,
+          "Font": {
+            "FontFamily": "Segoe UI",
+            "Size": 8.5,
+            "Style": 1
+          },
+          "Outline": {
+            "Blue": 247,
+            "Green": 245,
+            "Red": 245
+          },
+          "OutlineWidth": 1,
+          "ShowOutline": true,
+          "Text": {
+            "Blue": 20,
+            "Green": 18,
+            "Red": 18
+          }
+        }
+      }
+    },
+    {
+      "Key": 15,
+      "Value": {
+        "__type": "KeyStyle",
+        "Loose": {
+          "Background": {
+            "Blue": 30,
+            "Green": 27,
+            "Red": 27
+          },
+          "BackgroundImageFileName": null,
+          "Font": {
+            "FontFamily": "Segoe UI",
+            "Size": 8.5,
+            "Style": 1
+          },
+          "Outline": {
+            "Blue": 56,
+            "Green": 50,
+            "Red": 50
+          },
+          "OutlineWidth": 1,
+          "ShowOutline": true,
+          "Text": {
+            "Blue": 252,
+            "Green": 250,
+            "Red": 250
+          }
+        },
+        "Pressed": {
+          "Background": {
+            "Blue": 247,
+            "Green": 245,
+            "Red": 245
+          },
+          "BackgroundImageFileName": null,
+          "Font": {
+            "FontFamily": "Segoe UI",
+            "Size": 8.5,
+            "Style": 1
+          },
+          "Outline": {
+            "Blue": 247,
+            "Green": 245,
+            "Red": 245
+          },
+          "OutlineWidth": 1,
+          "ShowOutline": true,
+          "Text": {
+            "Blue": 20,
+            "Green": 18,
+            "Red": 18
+          }
+        }
+      }
+    },
+    {
+      "Key": 76,
+      "Value": {
+        "__type": "KeyStyle",
+        "Loose": {
+          "Background": {
+            "Blue": 30,
+            "Green": 27,
+            "Red": 27
+          },
+          "BackgroundImageFileName": null,
+          "Font": {
+            "FontFamily": "Segoe UI",
+            "Size": 8.5,
+            "Style": 1
+          },
+          "Outline": {
+            "Blue": 56,
+            "Green": 50,
+            "Red": 50
+          },
+          "OutlineWidth": 1,
+          "ShowOutline": true,
+          "Text": {
+            "Blue": 252,
+            "Green": 250,
+            "Red": 250
+          }
+        },
+        "Pressed": {
+          "Background": {
+            "Blue": 247,
+            "Green": 245,
+            "Red": 245
+          },
+          "BackgroundImageFileName": null,
+          "Font": {
+            "FontFamily": "Segoe UI",
+            "Size": 8.5,
+            "Style": 1
+          },
+          "Outline": {
+            "Blue": 247,
+            "Green": 245,
+            "Red": 245
+          },
+          "OutlineWidth": 1,
+          "ShowOutline": true,
+          "Text": {
+            "Blue": 20,
+            "Green": 18,
+            "Red": 18
+          }
+        }
+      }
+    },
+    {
+      "Key": 78,
+      "Value": {
+        "__type": "KeyStyle",
+        "Loose": {
+          "Background": {
+            "Blue": 30,
+            "Green": 27,
+            "Red": 27
+          },
+          "BackgroundImageFileName": null,
+          "Font": {
+            "FontFamily": "Segoe UI",
+            "Size": 8.5,
+            "Style": 1
+          },
+          "Outline": {
+            "Blue": 56,
+            "Green": 50,
+            "Red": 50
+          },
+          "OutlineWidth": 1,
+          "ShowOutline": true,
+          "Text": {
+            "Blue": 252,
+            "Green": 250,
+            "Red": 250
+          }
+        },
+        "Pressed": {
+          "Background": {
+            "Blue": 247,
+            "Green": 245,
+            "Red": 245
+          },
+          "BackgroundImageFileName": null,
+          "Font": {
+            "FontFamily": "Segoe UI",
+            "Size": 8.5,
+            "Style": 1
+          },
+          "Outline": {
+            "Blue": 247,
+            "Green": 245,
+            "Red": 245
+          },
+          "OutlineWidth": 1,
+          "ShowOutline": true,
+          "Text": {
+            "Blue": 20,
+            "Green": 18,
+            "Red": 18
+          }
+        }
+      }
+    },
+    {
+      "Key": 82,
+      "Value": {
+        "__type": "KeyStyle",
+        "Loose": {
+          "Background": {
+            "Blue": 30,
+            "Green": 27,
+            "Red": 27
+          },
+          "BackgroundImageFileName": null,
+          "Font": {
+            "FontFamily": "Segoe UI",
+            "Size": 8.5,
+            "Style": 1
+          },
+          "Outline": {
+            "Blue": 56,
+            "Green": 50,
+            "Red": 50
+          },
+          "OutlineWidth": 1,
+          "ShowOutline": true,
+          "Text": {
+            "Blue": 252,
+            "Green": 250,
+            "Red": 250
+          }
+        },
+        "Pressed": {
+          "Background": {
+            "Blue": 247,
+            "Green": 245,
+            "Red": 245
+          },
+          "BackgroundImageFileName": null,
+          "Font": {
+            "FontFamily": "Segoe UI",
+            "Size": 8.5,
+            "Style": 1
+          },
+          "Outline": {
+            "Blue": 247,
+            "Green": 245,
+            "Red": 245
+          },
+          "OutlineWidth": 1,
+          "ShowOutline": true,
+          "Text": {
+            "Blue": 20,
+            "Green": 18,
+            "Red": 18
           }
         }
       }
