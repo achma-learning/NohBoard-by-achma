@@ -10,7 +10,7 @@ What users can download, now and before. History of every change: [`CHANGELOG.md
 ## Current versions
 | Track | Version | Tag | Date | Download latest | Download exactly this version |
 |---|---|---|---|---|---|
-| NohBoard | v1.6.2 | `v1.6.2` | 2026-12-31 | [Latest Release](https://github.com/achma-learning/NohBoard-by-achma/releases/latest) | [Setup.exe](https://github.com/achma-learning/NohBoard-by-achma/releases/download/v1.6.2/NohBoard-by-achma-v1.6.2-Setup.exe) · [Portable.zip](https://github.com/achma-learning/NohBoard-by-achma/releases/download/v1.6.2/NohBoard-by-achma-v1.6.2-Portable.zip) · [Original v1.3.0](https://github.com/achma-learning/NohBoard-by-achma/releases/download/v1.6.2/NohBoard-ReWrite-v1.3.0.zip) |
+| NohBoard | v1.7.0 | `v1.7.0` | 2026-12-31 | [Latest Release](https://github.com/achma-learning/NohBoard-by-achma/releases/latest) | [Setup.exe](https://github.com/achma-learning/NohBoard-by-achma/releases/download/v1.7.0/NohBoard-by-achma-v1.7.0-Setup.exe) · [Portable.zip](https://github.com/achma-learning/NohBoard-by-achma/releases/download/v1.7.0/NohBoard-by-achma-v1.7.0-Portable.zip) · [Original v1.3.0](https://github.com/achma-learning/NohBoard-by-achma/releases/download/v1.7.0/NohBoard-ReWrite-v1.3.0.zip) |
 
 ## Roll back a user
 - **Installed edition (`Setup.exe`):** Uninstall **NohBoard by achma** from Windows Settings → Apps (your settings in `%AppData%\NohBoard\NohBoard.json` are preserved), then download and run the previous version's installer or zip from [GitHub Releases](https://github.com/achma-learning/NohBoard-by-achma/releases). NohBoard does not auto-update, so it will not overwrite your rollback.
@@ -36,6 +36,7 @@ Users download releases manually from [GitHub Releases](https://github.com/achma
 Newest first.
 | Date | Tag | Commit | Files | Notes |
 |---|---|---|---|---|
+| 2026-12-31 | [`v1.7.0`](https://github.com/achma-learning/NohBoard-by-achma/releases/tag/v1.7.0) | `2b54e56` | `Setup.exe` (`d18794a5…`), `Portable.zip` (`bf632617…`), `ReWrite-v1.3.0.zip` | High-fidelity MacBook Pro 14" & ThinkPad X1 Carbon 14" (smile keys + TrackPoint) + tactile keycap shadow/bevel rendering |
 | 2026-12-31 | [`v1.6.2`](https://github.com/achma-learning/NohBoard-by-achma/releases/tag/v1.6.2) | `b1a2609` | `Setup.exe` (`cf6f30c8…`), `Portable.zip` (`0a0179f1…`), `ReWrite-v1.3.0.zip` | Both square & squircle variants for Apple MacBook and Lenovo ThinkPad |
 | 2026-12-31 | [`v1.6.1`](https://github.com/achma-learning/NohBoard-by-achma/releases/tag/v1.6.1) | `e4dc482` | `Setup.exe`, `Portable.zip`, `ReWrite-v1.3.0.zip` | Square ThinkPad with big bold font, 14" screen sizing & working-area fit |
 | 2026-12-31 | [`v1.6.0`](https://github.com/achma-learning/NohBoard-by-achma/releases/tag/v1.6.0) | `c14cb4f` | `Setup.exe` (`d075f2ea…`), `Portable.zip` (`b8b210ed…`), `ReWrite-v1.3.0.zip` | Diagonal mouse resize (aspect-locked, 30%–300%) & redesigned MacBook keycaps |

@@ -17,11 +17,11 @@ _Changes since the last version._
 
 ---
 
-## [v1.7.0] — 2026-12-31
+## [v1.7.0] — 2026-12-31 — tag v1.7.0 (2b54e56) ✅ known good
 
 ### Added
 - High-fidelity 14-inch US ANSI **Apple MacBook Pro 14"** (`apple_macbook_pro_14`: 24-vertex squircle keycaps, `#0B0B0D` deck, bottom-left/right lowercase modifiers, Touch ID ring, inverted-T arrows) and **Lenovo ThinkPad X1 Carbon 14"** (`lenovo_thinkpad_x1_carbon_14`: signature smile-shaped U-curved keycaps, grouped 4-key F-row, top-left alphas, `#E2231A` red TrackPoint nestled into circularly notched G/H/B corners, plus 3 functional `MouseKey` TrackPoint buttons with crimson accent stripes). `(e62ad8a)`
-- Tactile keycap rendering in `KeyboardKeyDefinition.Render` and `MouseKeyDefinition.Render`: subtle `2px` drop shadow and vertical bevel gradient on unpressed solid-color keycaps, plus proper `using` disposal of GDI+ `Brush`/`Pen` objects.
+- Tactile keycap rendering in `KeyboardKeyDefinition.Render` and `MouseKeyDefinition.Render`: subtle `2px` drop shadow and vertical bevel gradient on unpressed solid-color keycaps, plus proper `using` disposal of GDI+ `Brush`/`Pen` objects. `(2b54e56)`
 
 ---
 
@@ -123,7 +123,8 @@ _Changes since the last version._
 
 ---
 
-[Unreleased]: https://github.com/achma-learning/NohBoard-by-achma/compare/v1.6.2...HEAD
+[Unreleased]: https://github.com/achma-learning/NohBoard-by-achma/compare/v1.7.0...HEAD
+[v1.7.0]: https://github.com/achma-learning/NohBoard-by-achma/compare/v1.6.2...v1.7.0
 [v1.6.2]: https://github.com/achma-learning/NohBoard-by-achma/compare/v1.6.1...v1.6.2
 [v1.6.1]: https://github.com/achma-learning/NohBoard-by-achma/compare/v1.6.0...v1.6.1
 [v1.6.0]: https://github.com/achma-learning/NohBoard-by-achma/compare/v1.5.0...v1.6.0

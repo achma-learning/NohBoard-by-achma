@@ -36,14 +36,14 @@ Everything lives in the **right-click menu** anywhere on the keyboard window:
 1. **Pin above other windows:** Right-click → **Always on Top (Pin Window)** (also in **Settings → General**). Your choice is remembered next time you open the app.
 2. **Switch keyboard look:** Right-click → **Load Keyboard** → pick **Normal** and choose:
    - `us_intl_basic` — default compact QWERTY (dark buttons, crisp white `Segoe UI` Bold text)
-   - `apple_macbook` / `apple_macbook_square` — minimal MacBook dark layout (squircle or simple square)
-   - `lenovo_thinkpad` / `lenovo_thinkpad_squircle` — minimal ThinkPad X1 Carbon layout with red TrackPoint (simple square or squircle)
+   - `apple_macbook_pro_14` / `apple_macbook` / `apple_macbook_square` — MacBook Pro 14" (squircle or simple square)
+   - `lenovo_thinkpad_x1_carbon_14` / `lenovo_thinkpad` / `lenovo_thinkpad_squircle` — ThinkPad X1 Carbon 14" (smile-shaped keys + TrackPoint buttons, square, or squircle)
    - `logitech_mx_keys_mini` — minimal compact Logitech MX Keys Mini layout
 3. **Check for updates:** Right-click → **Check for Updates...** to check this repo's latest GitHub Release from inside the app.
 
 ## What's new
 
-- **v1.6.2** — added both **square** and **squircle** keycap variants for Apple MacBook and Lenovo ThinkPad, optimized for 14" laptop screens (and scalable up to 24"+ via diagonal mouse resize). [Full changelog →](./CHANGELOG.md)
+- **v1.7.0** — added high-fidelity **Apple MacBook Pro 14"** (squircle) and **Lenovo ThinkPad X1 Carbon 14"** (signature smile-shaped keys, G/H/B TrackPoint notches, and 3 TrackPoint buttons) plus tactile keycap shadow & bevel rendering. [Full changelog →](./CHANGELOG.md)
 
 ## Why I built this
 
