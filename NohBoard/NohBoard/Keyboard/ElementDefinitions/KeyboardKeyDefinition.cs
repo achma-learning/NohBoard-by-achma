@@ -98,7 +98,7 @@ namespace ThoNohT.NohBoard.Keyboard.ElementDefinitions
 
             var poly = this.Boundaries.ConvertAll<Point>(x => x).ToArray();
             var bbox = this.GetBoundingBox();
-            var useTactileFill = !pressed && string.IsNullOrEmpty(subStyle.BackgroundImageFileName) && bbox.Height > 8 && bbox.Width > 8;
+            var useTactileFill = !pressed && subStyle.ShowOutline && string.IsNullOrEmpty(subStyle.BackgroundImageFileName) && bbox.Height > 8 && bbox.Width > 8;
 
             // Draw subtle keycap drop shadow and vertical bevel gradient when unpressed.
             if (useTactileFill)
