@@ -17,11 +17,11 @@ _Changes since the last version._
 
 ---
 
-## [v1.6.0] — 2026-12-31
+## [v1.6.0] — 2026-12-31 — tag v1.6.0 (c14cb4f) ✅ known good
 
 ### Added
-- Aspect-ratio-locked diagonal mouse window resizing (30%–300% smooth GDI+ vector scaling via `WM_SIZING` in `MainForm`), persisted via `GlobalSettings.WindowScale`, plus right-click **Reset Window Size (100%)**.
-- Anti-aliased rendering (`SmoothingMode.AntiAlias`, `ClearTypeGridFit`) in `MainForm.ResetBackBrushes()` and `OnPaint()` so rounded keycaps stay sharp at any zoom level.
+- Aspect-ratio-locked diagonal mouse window resizing (30%–300% smooth GDI+ vector scaling via `WM_SIZING` in `MainForm`), persisted via `GlobalSettings.WindowScale`, plus right-click **Reset Window Size (100%)**. `(c14cb4f)`
+- Anti-aliased rendering (`SmoothingMode.AntiAlias`, `ClearTypeGridFit`) in `MainForm.ResetBackBrushes()` and `OnPaint()` so rounded keycaps stay sharp at any zoom level. `(c14cb4f)`
 
 ### Changed
 - Redesigned Apple MacBook keyboard (`keyboards/Normal/apple_macbook/`) with smooth 20-vertex rounded corners, deeper matte jet-black keycaps (`#161618`) in a `#0A0A0C` well, full-height function row with Touch ID ring, and authentic Apple font hierarchy (`Segoe UI` Regular `12.5pt` main keys, `8.25pt`–`8.5pt` lowercase modifiers). `(31f9dc5)`
@@ -100,7 +100,8 @@ _Changes since the last version._
 
 ---
 
-[Unreleased]: https://github.com/achma-learning/NohBoard-by-achma/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/achma-learning/NohBoard-by-achma/compare/v1.6.0...HEAD
+[v1.6.0]: https://github.com/achma-learning/NohBoard-by-achma/compare/v1.5.0...v1.6.0
 [v1.5.0]: https://github.com/achma-learning/NohBoard-by-achma/compare/v1.4.1...v1.5.0
 [v1.4.1]: https://github.com/achma-learning/NohBoard-by-achma/compare/v1.4.0...v1.4.1
 [v1.4.0]: https://github.com/achma-learning/NohBoard-by-achma/releases/tag/v1.4.0

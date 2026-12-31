@@ -10,7 +10,7 @@ What users can download, now and before. History of every change: [`CHANGELOG.md
 ## Current versions
 | Track | Version | Tag | Date | Download latest | Download exactly this version |
 |---|---|---|---|---|---|
-| NohBoard | v1.5.0 | `v1.5.0` | 2026-12-31 | [Latest Release](https://github.com/achma-learning/NohBoard-by-achma/releases/latest) | [Setup.exe](https://github.com/achma-learning/NohBoard-by-achma/releases/download/v1.5.0/NohBoard-by-achma-v1.5.0-Setup.exe) · [Portable.zip](https://github.com/achma-learning/NohBoard-by-achma/releases/download/v1.5.0/NohBoard-by-achma-v1.5.0-Portable.zip) · [Original v1.3.0](https://github.com/achma-learning/NohBoard-by-achma/releases/download/v1.5.0/NohBoard-ReWrite-v1.3.0.zip) |
+| NohBoard | v1.6.0 | `v1.6.0` | 2026-12-31 | [Latest Release](https://github.com/achma-learning/NohBoard-by-achma/releases/latest) | [Setup.exe](https://github.com/achma-learning/NohBoard-by-achma/releases/download/v1.6.0/NohBoard-by-achma-v1.6.0-Setup.exe) · [Portable.zip](https://github.com/achma-learning/NohBoard-by-achma/releases/download/v1.6.0/NohBoard-by-achma-v1.6.0-Portable.zip) · [Original v1.3.0](https://github.com/achma-learning/NohBoard-by-achma/releases/download/v1.6.0/NohBoard-ReWrite-v1.3.0.zip) |
 
 ## Roll back a user
 - **Installed edition (`Setup.exe`):** Uninstall **NohBoard by achma** from Windows Settings → Apps (your settings in `%AppData%\NohBoard\NohBoard.json` are preserved), then download and run the previous version's installer or zip from [GitHub Releases](https://github.com/achma-learning/NohBoard-by-achma/releases). NohBoard does not auto-update, so it will not overwrite your rollback.
@@ -36,6 +36,7 @@ Users download releases manually from [GitHub Releases](https://github.com/achma
 Newest first.
 | Date | Tag | Commit | Files | Notes |
 |---|---|---|---|---|
+| 2026-12-31 | [`v1.6.0`](https://github.com/achma-learning/NohBoard-by-achma/releases/tag/v1.6.0) | `c14cb4f` | `Setup.exe` (`d075f2ea…`), `Portable.zip` (`b8b210ed…`), `ReWrite-v1.3.0.zip` | Diagonal mouse resize (aspect-locked, 30%–300%) & redesigned MacBook keycaps |
 | 2026-12-31 | [`v1.5.0`](https://github.com/achma-learning/NohBoard-by-achma/releases/tag/v1.5.0) | `8297c88` | `Setup.exe` (`85033dd3…`), `Portable.zip` (`ae178011…`), `ReWrite-v1.3.0.zip` | Installer + Portable modes, right-click Check for Updates |
 | 2026-12-31 | [`v1.4.1`](https://github.com/achma-learning/NohBoard-by-achma/releases/tag/v1.4.1) | `1b0f9ee` | `NohBoard-by-achma-v1.4.1.zip`, `ReWrite-v1.3.0.zip` | Optimized dark default style and `Segoe UI` Bold `10.5pt` font |
 | 2026-12-31 | [`v1.4.0`](https://github.com/achma-learning/NohBoard-by-achma/releases/tag/v1.4.0) | `dd051de` | `NohBoard-by-achma-v1.4.0.zip`, `ReWrite-v1.3.0.zip` | Always on Top, default `us_intl_basic`, MacBook/ThinkPad/MX Keys Mini |

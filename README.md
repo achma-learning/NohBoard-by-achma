@@ -43,7 +43,7 @@ Everything lives in the **right-click menu** anywhere on the keyboard window:
 
 ## What's new
 
-- **v1.5.0** — added Windows Installer (`Setup.exe`), Portable ZIP mode, and right-click **Check for Updates...** against this repo. [Full changelog →](./CHANGELOG.md)
+- **v1.6.0** — added diagonal mouse window resizing (aspect-locked, 30%–300%) and redesigned Apple MacBook keycaps with smooth rounded corners. [Full changelog →](./CHANGELOG.md)
 
 ## Why I built this
 

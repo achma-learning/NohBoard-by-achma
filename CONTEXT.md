@@ -52,8 +52,8 @@ _Last synced: 2026-12-31 @ 8297c88_
 - **Skip on cleanup passes:** `NohBoard/clipper_library/clipper.cs` (third-party geometry engine) and `NohBoard/Hooking/Interop/` (low-level Win32 P/Invoke structs).
 
 ## 7. Current State
-- **Last shipped:** `v1.5.0` (`8297c88`) — Installer (`Setup.exe`) + Portable ZIP modes, right-click **Check for Updates...** against this repo, Always on Top, optimized dark default theme, and minimal MacBook / ThinkPad / MX Keys Mini keyboards.
-- **Working on now:** Setting up repo documentation (`CONTEXT.md`, `CHANGELOG.md`, `TRAJECTORY.md`, `README.md`, `RELEASE.md`).
+- **Last shipped:** `v1.6.0` (`c14cb4f`) — Aspect-ratio-locked diagonal mouse resizing (`WM_SIZING`, persisted `WindowScale`, right-click **Reset Window Size (100%)**) and redesigned smooth-rounded Apple MacBook keycaps.
+- **Working on now:** Idle — ready for next request.
 - **Next up:** See [`TRAJECTORY.md`](./TRAJECTORY.md).
 
 ## 8. Update Protocol (Verbatim)
