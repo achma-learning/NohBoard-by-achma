@@ -17,8 +17,8 @@
   </PropertyGroup>
 
   <Target Name="GenerateVersionedFiles" BeforeTargets="BeforeBuild">
-    <Exec Condition="'$(OS)' == 'Windows_NT' and Exists('$(MSBuildProjectDirectory)/../gotri.exe')"
-          Command="&quot;$(MSBuildProjectDirectory)/../gotri.exe&quot; -i &quot;$(ProjectDir)Version.cs.template&quot; -o &quot;$(ProjectDir)Version.cs&quot;&#xD;&#xA;&quot;$(MSBuildProjectDirectory)/../gotri.exe&quot; -i &quot;$(ProjectDir)Properties/AssemblyInfo.cs.template&quot; -o &quot;$(ProjectDir)Properties/AssemblyInfo.cs&quot;" />
+    <Exec Condition="'$(OS)' == 'Windows_NT'"
+          Command="python &quot;$(MSBuildProjectDirectory)\..\generate_version.py&quot; &quot;$(AppVersion)&quot; &quot;$(ProjectDir)Version.cs.template&quot; &quot;$(ProjectDir)Version.cs&quot; &amp;&amp; python &quot;$(MSBuildProjectDirectory)\..\generate_version.py&quot; &quot;$(AppVersion)&quot; &quot;$(ProjectDir)Properties\AssemblyInfo.cs.template&quot; &quot;$(ProjectDir)Properties\AssemblyInfo.cs&quot;" />
     <Exec Condition="'$(OS)' != 'Windows_NT'"
           Command="python3 &quot;$(MSBuildProjectDirectory)/../generate_version.py&quot; &quot;$(AppVersion)&quot; &quot;$(ProjectDir)Version.cs.template&quot; &quot;$(ProjectDir)Version.cs&quot; &amp;&amp; python3 &quot;$(MSBuildProjectDirectory)/../generate_version.py&quot; &quot;$(AppVersion)&quot; &quot;$(ProjectDir)Properties/AssemblyInfo.cs.template&quot; &quot;$(ProjectDir)Properties/AssemblyInfo.cs&quot;" />
     <ItemGroup>

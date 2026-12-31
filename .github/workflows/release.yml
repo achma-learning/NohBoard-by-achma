@@ -61,7 +61,26 @@ jobs:
           $tag = "${{ steps.version.outputs.tag }}"
           $improved = "dist/NohBoard-by-achma-$tag.zip"
           $original = "dist/NohBoard-ReWrite-v1.3.0.zip"
-          gh release upload $tag $improved $original --clobber
-          if ($LASTEXITCODE -ne 0) {
-            gh release create $tag $improved $original --title "NohBoard by achma $tag" --generate-notes
+          $notes = @(
+            "## What's New in $tag",
+            "",
+            "- **Always on Top (Pin Window)**: Right-click anywhere in the app and toggle **Always on Top (Pin Window)** (also available in **Settings -> General**), persisted across restarts.",
+            "- **Default First-Launch Keyboard**: Automatically loads **Normal -> ``us_intl_basic``** (compact QWERTY without mouse, ideal for typists and touch typers) with ``global: default`` on first launch.",
+            "- **New Minimal Dark-Button Keyboards** (QWERTY, no mouse, no laptop chassis/trackpad):",
+            "  - **Apple MacBook** (``Normal/apple_macbook`` + ``macbook_dark`` style)",
+            "  - **Lenovo ThinkPad** (``Normal/lenovo_thinkpad`` + ``thinkpad_dark`` style with iconic red TrackPoint)",
+            "  - **Logitech MX Keys Mini** (``Normal/logitech_mx_keys_mini`` + ``mx_keys_mini_dark`` style)",
+            "  - **Global Dark Theme** (``global: dark`` style usable with any keyboard)",
+            "- **Smart Style Auto-Selection**: Selecting a keyboard that ships with its own custom style automatically applies it.",
+            "- **.NET 8 Self-Contained Build**: Single-file Windows x64 executable with no separate runtime install needed.",
+            "",
+            "## Included Downloads",
+            "- **``NohBoard-by-achma-$tag.zip``** - Up-to-date improved version (unzip and run ``NohBoard.exe``).",
+            "- **``NohBoard-ReWrite-v1.3.0.zip``** - Original upstream [ThoNohT/NohBoard v1.3.0](https://github.com/ThoNohT/NohBoard/releases/download/v1.3.0/NohBoard-ReWrite-v1.3.0.zip) release."
+          ) -join "`n"
+          gh release view $tag 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag $improved $original --clobber
+          } else {
+            gh release create $tag $improved $original --title "NohBoard by achma $tag" --notes $notes
           }
