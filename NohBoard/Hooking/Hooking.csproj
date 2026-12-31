@@ -5,7 +5,7 @@
     <RootNamespace>ThoNohT.NohBoard.Hooking</RootNamespace>
     <AssemblyName>NohBoard.Hooking</AssemblyName>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <AppVersion Condition="'$(AppVersion)' == ''">v1.5.0</AppVersion>
+    <AppVersion Condition="'$(AppVersion)' == ''">v1.6.0</AppVersion>
   </PropertyGroup>
 
   <Target Name="GenerateVersionedFiles" BeforeTargets="PreBuildEvent">

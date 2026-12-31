@@ -13,7 +13,7 @@
     <PublishSingleFile>true</PublishSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
-    <AppVersion Condition="'$(AppVersion)' == ''">v1.5.0</AppVersion>
+    <AppVersion Condition="'$(AppVersion)' == ''">v1.6.0</AppVersion>
   </PropertyGroup>
 
   <Target Name="GenerateVersionedFiles" BeforeTargets="BeforeBuild">

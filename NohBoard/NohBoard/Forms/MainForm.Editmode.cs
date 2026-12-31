@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (C) 2016 by Eric Bataille <e.c.p.bataille@gmail.com>
 
 This program is free software: you can redistribute it and/or modify
@@ -107,14 +107,22 @@ namespace ThoNohT.NohBoard.Forms
             this.menuOpen = false;
 
             this.mnuToggleEditMode.Text = this.mnuToggleEditMode.Checked ? "Stop Editing" : "Start Editing";
-            this.FormBorderStyle =
-                this.mnuToggleEditMode.Checked ? FormBorderStyle.Sizable : FormBorderStyle.FixedSingle;
+            this.FormBorderStyle = FormBorderStyle.Sizable;
 
-            if (!this.mnuToggleEditMode.Checked)
+            if (this.mnuToggleEditMode.Checked)
+            {
+                if (GlobalSettings.CurrentDefinition != null)
+                {
+                    this.ClientSize = new Size(GlobalSettings.CurrentDefinition.Width, GlobalSettings.CurrentDefinition.Height);
+                    this.Invalidate();
+                }
+            }
+            else
             {
                 this.currentlyManipulating = null;
                 this.highlightedDefinition = null;
                 this.selectedDefinition = null;
+                this.ApplyWindowScale();
             }
         }
 
@@ -792,7 +800,16 @@ namespace ThoNohT.NohBoard.Forms
         /// </summary>
         private void MainForm_ResizeEnd(object sender, EventArgs e)
         {
-            if (!this.mnuToggleEditMode.Checked) return;
+            if (GlobalSettings.CurrentDefinition == null) return;
+
+            if (!this.mnuToggleEditMode.Checked)
+            {
+                var scale = (double)this.ClientSize.Width / GlobalSettings.CurrentDefinition.Width;
+                GlobalSettings.Settings.WindowScale = Math.Max(MinWindowScale, Math.Min(MaxWindowScale, scale));
+                this.ApplyWindowScale();
+                GlobalSettings.Save();
+                return;
+            }
 
             GlobalSettings.Settings.UpdateDefinition(GlobalSettings.CurrentDefinition.Resize(this.ClientSize), true);
 

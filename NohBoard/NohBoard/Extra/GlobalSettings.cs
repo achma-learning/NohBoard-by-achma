@@ -220,6 +220,12 @@ namespace ThoNohT.NohBoard.Extra
         [DataMember]
         public int Y { get; set; } = 25;
 
+        /// <summary>
+        /// The display scale factor of the NohBoard window (1.0 = 100%).
+        /// </summary>
+        [DataMember]
+        public double WindowScale { get; set; } = 1.0;
+
         #endregion State
 
         #region Editing

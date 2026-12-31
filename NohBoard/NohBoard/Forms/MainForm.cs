@@ -26,9 +26,11 @@ namespace ThoNohT.NohBoard.Forms
     using System.Collections.Generic;
     using System.Diagnostics;
     using System.Drawing;
+    using System.Drawing.Drawing2D;
     using System.Drawing.Text;
     using System.Linq;
     using System.Net.Http;
+    using System.Runtime.InteropServices;
     using System.Text.Json;
     using System.Threading.Tasks;
     using System.Windows.Forms;
@@ -41,6 +43,27 @@ namespace ThoNohT.NohBoard.Forms
     public partial class MainForm : Form
     {
         #region Fields
+
+        private const double MinWindowScale = 0.3;
+        private const double MaxWindowScale = 3.0;
+        private const int WM_SIZING = 0x0214;
+        private const int WMSZ_LEFT = 1;
+        private const int WMSZ_RIGHT = 2;
+        private const int WMSZ_TOP = 3;
+        private const int WMSZ_TOPLEFT = 4;
+        private const int WMSZ_TOPRIGHT = 5;
+        private const int WMSZ_BOTTOM = 6;
+        private const int WMSZ_BOTTOMLEFT = 7;
+        private const int WMSZ_BOTTOMRIGHT = 8;
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct RECT
+        {
+            public int Left;
+            public int Top;
+            public int Right;
+            public int Bottom;
+        }
 
         /// <summary>
         /// The back-brushes used for efficient drawing.
@@ -261,7 +284,7 @@ namespace ThoNohT.NohBoard.Forms
             this.highlightedDefinition = null;
             this.selectedDefinition = null;
 
-            this.ClientSize = new Size(GlobalSettings.CurrentDefinition.Width, GlobalSettings.CurrentDefinition.Height);
+            this.ApplyWindowScale();
 
             this.ResetBackBrushes();
 
@@ -326,12 +349,16 @@ namespace ThoNohT.NohBoard.Forms
                         GlobalSettings.CurrentDefinition.Width,
                         GlobalSettings.CurrentDefinition.Height);
                     var g = Graphics.FromImage(bmp);
+                    g.SmoothingMode = SmoothingMode.AntiAlias;
+                    g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
 
                     // Render the background image if set.
                     var cs = GlobalSettings.CurrentStyle;
                     if (cs.BackgroundImageFileName != null && FileHelper.StyleImageExists(cs.BackgroundImageFileName))
                     {
-                        g.DrawImage(ImageCache.Get(cs.BackgroundImageFileName), this.ClientRectangle);
+                        g.DrawImage(
+                            ImageCache.Get(cs.BackgroundImageFileName),
+                            new Rectangle(0, 0, GlobalSettings.CurrentDefinition.Width, GlobalSettings.CurrentDefinition.Height));
                     }
 
                     // Render the individual keys.
@@ -591,6 +618,100 @@ namespace ThoNohT.NohBoard.Forms
         }
 
         /// <summary>
+        /// Applies the persisted display scale to the window while preserving the keyboard aspect ratio.
+        /// </summary>
+        private void ApplyWindowScale()
+        {
+            if (GlobalSettings.CurrentDefinition == null) return;
+
+            var scale = GlobalSettings.Settings?.WindowScale ?? 1.0;
+            if (scale <= 0) scale = 1.0;
+            scale = Math.Max(MinWindowScale, Math.Min(MaxWindowScale, scale));
+            if (GlobalSettings.Settings != null)
+            {
+                GlobalSettings.Settings.WindowScale = scale;
+            }
+
+            var targetW = Math.Max(1, (int)Math.Round(GlobalSettings.CurrentDefinition.Width * scale));
+            var targetH = Math.Max(1, (int)Math.Round(GlobalSettings.CurrentDefinition.Height * scale));
+            this.ClientSize = new Size(targetW, targetH);
+            this.Invalidate();
+        }
+
+        /// <summary>
+        /// Resets the window display size back to 100% of the keyboard definition size.
+        /// </summary>
+        private void mnuResetSize_Click(object sender, EventArgs e)
+        {
+            this.menuOpen = false;
+            if (GlobalSettings.CurrentDefinition == null) return;
+
+            GlobalSettings.Settings.WindowScale = 1.0;
+            this.ApplyWindowScale();
+            GlobalSettings.Save();
+        }
+
+        /// <summary>
+        /// Keeps the keyboard's aspect ratio locked while the user drags any window corner or edge diagonally.
+        /// </summary>
+        protected override void WndProc(ref Message m)
+        {
+            if (m.Msg == WM_SIZING &&
+                GlobalSettings.CurrentDefinition != null &&
+                this.mnuToggleEditMode != null &&
+                !this.mnuToggleEditMode.Checked)
+            {
+                var def = GlobalSettings.CurrentDefinition;
+                if (def.Width > 0 && def.Height > 0)
+                {
+                    var rect = Marshal.PtrToStructure<RECT>(m.LParam);
+                    var ncW = this.Width - this.ClientSize.Width;
+                    var ncH = this.Height - this.ClientSize.Height;
+                    var aspect = (double)def.Width / def.Height;
+
+                    var minCw = (int)Math.Round(def.Width * MinWindowScale);
+                    var maxCw = (int)Math.Round(def.Width * MaxWindowScale);
+                    var minCh = (int)Math.Round(def.Height * MinWindowScale);
+                    var maxCh = (int)Math.Round(def.Height * MaxWindowScale);
+
+                    var cw = Math.Max(minCw, Math.Min(maxCw, (rect.Right - rect.Left) - ncW));
+                    var ch = Math.Max(minCh, Math.Min(maxCh, (rect.Bottom - rect.Top) - ncH));
+
+                    var edge = m.WParam.ToInt32();
+                    if (edge == WMSZ_TOP || edge == WMSZ_BOTTOM)
+                    {
+                        cw = Math.Max(minCw, Math.Min(maxCw, (int)Math.Round(ch * aspect)));
+                        ch = (int)Math.Round(cw / aspect);
+                    }
+                    else
+                    {
+                        ch = Math.Max(minCh, Math.Min(maxCh, (int)Math.Round(cw / aspect)));
+                        cw = (int)Math.Round(ch * aspect);
+                    }
+
+                    var newW = cw + ncW;
+                    var newH = ch + ncH;
+
+                    if (edge == WMSZ_LEFT || edge == WMSZ_TOPLEFT || edge == WMSZ_BOTTOMLEFT)
+                        rect.Left = rect.Right - newW;
+                    else
+                        rect.Right = rect.Left + newW;
+
+                    if (edge == WMSZ_TOP || edge == WMSZ_TOPLEFT || edge == WMSZ_TOPRIGHT)
+                        rect.Top = rect.Bottom - newH;
+                    else
+                        rect.Bottom = rect.Top + newH;
+
+                    Marshal.StructureToPtr(rect, m.LParam, true);
+                    m.Result = (IntPtr)1;
+                    return;
+                }
+            }
+
+            base.WndProc(ref m);
+        }
+
+        /// <summary>
         /// Opens the settings form.
         /// </summary>
         private void mnuSettings_Click(object sender, EventArgs e)
@@ -617,6 +738,7 @@ namespace ThoNohT.NohBoard.Forms
         {
             this.menuOpen = true;
             this.mnuAlwaysOnTop.Checked = GlobalSettings.Settings.AlwaysOnTop;
+            this.mnuResetSize.Enabled = GlobalSettings.CurrentDefinition != null && !this.mnuToggleEditMode.Checked;
 
             this.mnuSaveDefinition.Enabled = GlobalSettings.CurrentDefinition != null;
             if (GlobalSettings.CurrentDefinition != null)
@@ -707,6 +829,21 @@ namespace ThoNohT.NohBoard.Forms
 
             if (GlobalSettings.CurrentDefinition == null || !this.backBrushes.Any())
                 return;
+
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            e.Graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
+            e.Graphics.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+
+            if (!this.mnuToggleEditMode.Checked &&
+                GlobalSettings.CurrentDefinition.Width > 0 &&
+                GlobalSettings.CurrentDefinition.Height > 0 &&
+                (this.ClientSize.Width != GlobalSettings.CurrentDefinition.Width ||
+                 this.ClientSize.Height != GlobalSettings.CurrentDefinition.Height))
+            {
+                var scaleX = (float)this.ClientSize.Width / GlobalSettings.CurrentDefinition.Width;
+                var scaleY = (float)this.ClientSize.Height / GlobalSettings.CurrentDefinition.Height;
+                e.Graphics.ScaleTransform(scaleX, scaleY);
+            }
 
             // Fill the appropriate back brush.
             e.Graphics.FillRectangle(

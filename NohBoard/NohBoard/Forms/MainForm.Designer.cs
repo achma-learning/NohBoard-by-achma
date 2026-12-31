@@ -52,6 +52,7 @@ namespace ThoNohT.NohBoard.Forms
             this.mnuSettings = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuKeyboards = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuAlwaysOnTop = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuResetSize = new System.Windows.Forms.ToolStripMenuItem();
             this.MainMenuSep2 = new System.Windows.Forms.ToolStripSeparator();
             this.mnuToggleEditMode = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuUpdateTextPosition = new System.Windows.Forms.ToolStripMenuItem();
@@ -102,6 +103,7 @@ namespace ThoNohT.NohBoard.Forms
             this.mnuSettings,
             this.mnuKeyboards,
             this.mnuAlwaysOnTop,
+            this.mnuResetSize,
             this.MainMenuSep2,
             this.mnuToggleEditMode,
             this.mnuUpdateTextPosition,
@@ -124,7 +126,7 @@ namespace ThoNohT.NohBoard.Forms
             this.mnuExit,
             this.mnuGenerateLog});
             this.MainMenu.Name = "MainMenu";
-            this.MainMenu.Size = new System.Drawing.Size(203, 468);
+            this.MainMenu.Size = new System.Drawing.Size(203, 490);
             this.MainMenu.Opening += new System.ComponentModel.CancelEventHandler(this.MainMenu_Opening);
             // 
             // mnuSettings
@@ -148,6 +150,13 @@ namespace ThoNohT.NohBoard.Forms
             this.mnuAlwaysOnTop.Size = new System.Drawing.Size(202, 22);
             this.mnuAlwaysOnTop.Text = "&Always on Top (Pin Window)";
             this.mnuAlwaysOnTop.Click += new System.EventHandler(this.mnuAlwaysOnTop_Click);
+            // 
+            // mnuResetSize
+            // 
+            this.mnuResetSize.Name = "mnuResetSize";
+            this.mnuResetSize.Size = new System.Drawing.Size(202, 22);
+            this.mnuResetSize.Text = "Reset Window Si&ze (100%)";
+            this.mnuResetSize.Click += new System.EventHandler(this.mnuResetSize_Click);
             // 
             // MainMenuSep2
             // 
@@ -416,11 +425,11 @@ namespace ThoNohT.NohBoard.Forms
             this.ClientSize = new System.Drawing.Size(284, 261);
             this.ContextMenuStrip = this.MainMenu;
             this.DoubleBuffered = true;
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Sizable;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
             this.Name = "MainForm";
-            this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
+            this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Show;
             this.Text = "NohBoard";
             this.Deactivate += new System.EventHandler(this.MainForm_Deactivate);
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MainForm_FormClosing);
@@ -442,6 +451,7 @@ namespace ThoNohT.NohBoard.Forms
         private System.Windows.Forms.ContextMenuStrip MainMenu;
         private System.Windows.Forms.ToolStripMenuItem mnuKeyboards;
         private System.Windows.Forms.ToolStripMenuItem mnuAlwaysOnTop;
+        private System.Windows.Forms.ToolStripMenuItem mnuResetSize;
         private System.Windows.Forms.ToolStripMenuItem mnuSettings;
         private System.Windows.Forms.ToolStripSeparator MainMenuSep1;
         private System.Windows.Forms.ToolStripMenuItem mnuToggleEditMode;

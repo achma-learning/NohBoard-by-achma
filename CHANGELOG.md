@@ -15,8 +15,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 _Changes since the last version._
 
+---
+
+## [v1.6.0] — 2026-12-31
+
+### Added
+- Aspect-ratio-locked diagonal mouse window resizing (30%–300% smooth GDI+ vector scaling via `WM_SIZING` in `MainForm`), persisted via `GlobalSettings.WindowScale`, plus right-click **Reset Window Size (100%)**.
+- Anti-aliased rendering (`SmoothingMode.AntiAlias`, `ClearTypeGridFit`) in `MainForm.ResetBackBrushes()` and `OnPaint()` so rounded keycaps stay sharp at any zoom level.
+
 ### Changed
-- Redesigned Apple MacBook keyboard (`keyboards/Normal/apple_macbook/`) with smooth multi-vertex rounded corners, deeper matte jet-black keycaps (`#161618`) in a `#0A0A0C` well, full-height function row with Touch ID ring, and authentic Apple font hierarchy (`Segoe UI` Regular `12.5pt` main keys, `8.25pt`–`8.5pt` lowercase modifiers).
+- Redesigned Apple MacBook keyboard (`keyboards/Normal/apple_macbook/`) with smooth 20-vertex rounded corners, deeper matte jet-black keycaps (`#161618`) in a `#0A0A0C` well, full-height function row with Touch ID ring, and authentic Apple font hierarchy (`Segoe UI` Regular `12.5pt` main keys, `8.25pt`–`8.5pt` lowercase modifiers). `(31f9dc5)`
 
 ---
 
