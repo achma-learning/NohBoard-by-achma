@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (C) 2016 by Eric Bataille <e.c.p.bataille@gmail.com>
 
 This program is free software: you can redistribute it and/or modify
@@ -72,20 +72,40 @@ namespace ThoNohT.NohBoard.Keyboard.ElementDefinitions
                 this.TextPosition.X - (int)(txtSize.Width / 2),
                 this.TextPosition.Y - (int)(txtSize.Height / 2));
 
-            // Draw the background
-            var backgroundBrush = this.GetBackgroundBrush(subStyle, pressed);
-            g.FillPolygon(backgroundBrush, this.Boundaries.ConvertAll<Point>(x => x).ToArray());
+            var poly = this.Boundaries.ConvertAll<Point>(x => x).ToArray();
+            var bbox = this.GetBoundingBox();
+            var useTactileFill = !pressed && string.IsNullOrEmpty(subStyle.BackgroundImageFileName) && bbox.Height > 8 && bbox.Width > 8;
+
+            if (useTactileFill)
+            {
+                var shadowPoly = new Point[poly.Length];
+                for (var i = 0; i < poly.Length; i++)
+                    shadowPoly[i] = new Point(poly[i].X, poly[i].Y + 2);
+                using (var shadowBrush = new SolidBrush(Color.FromArgb(85, 0, 0, 0)))
+                    g.FillPolygon(shadowBrush, shadowPoly);
+
+                var c = (Color)subStyle.Background;
+                var topColor = Color.FromArgb(c.A, Math.Min(255, c.R + 7), Math.Min(255, c.G + 7), Math.Min(255, c.B + 7));
+                var botColor = Color.FromArgb(c.A, Math.Max(0, c.R - 4), Math.Max(0, c.G - 4), Math.Max(0, c.B - 4));
+                using (var gradBrush = new System.Drawing.Drawing2D.LinearGradientBrush(bbox, topColor, botColor, System.Drawing.Drawing2D.LinearGradientMode.Vertical))
+                    g.FillPolygon(gradBrush, poly);
+            }
+            else
+            {
+                var backgroundBrush = this.GetBackgroundBrush(subStyle, pressed);
+                g.FillPolygon(backgroundBrush, poly);
+            }
 
             // Draw the text
-            g.SetClip(this.GetBoundingBox());
-            g.DrawString(this.Text, subStyle.Font, new SolidBrush(subStyle.Text), (Point)txtPoint);
+            g.SetClip(bbox);
+            using (var textBrush = new SolidBrush(subStyle.Text))
+                g.DrawString(this.Text, subStyle.Font, textBrush, (Point)txtPoint);
             g.ResetClip();
 
             // Draw the outline.
             if (subStyle.ShowOutline)
-                g.DrawPolygon(
-                    new Pen(subStyle.Outline, subStyle.OutlineWidth),
-                    this.Boundaries.ConvertAll<Point>(x => x).ToArray());
+                using (var outlinePen = new Pen(subStyle.Outline, subStyle.OutlineWidth))
+                    g.DrawPolygon(outlinePen, poly);
         }
 
         /// <summary>
