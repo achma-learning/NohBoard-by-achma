@@ -17,6 +17,14 @@ _Changes since the last version._
 
 ---
 
+## [v1.6.1] — 2026-12-31
+
+### Changed
+- Lenovo ThinkPad (`keyboards/Normal/lenovo_thinkpad/`) switched to clean square keys (`679×274`) with bigger bold white legends (`Segoe UI` Bold `13pt` main keys, `9.5pt` modifiers, `7.5pt`–`8.5pt` function/nav keys) and the iconic red TrackPoint.
+- Optimized Apple MacBook (`657×281`), Lenovo ThinkPad (`679×274`), Logitech MX Keys Mini (`681×279`), and `global/default.style` (`11pt` Bold) for 14" laptop screens while scaling smoothly up to 24"+ displays via diagonal mouse resize, plus automatic screen working-area fit clamping in `MainForm.ApplyWindowScale()`.
+
+---
+
 ## [v1.6.0] — 2026-12-31 — tag v1.6.0 (c14cb4f) ✅ known good
 
 ### Added

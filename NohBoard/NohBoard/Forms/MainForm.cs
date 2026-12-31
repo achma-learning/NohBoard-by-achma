@@ -634,6 +634,19 @@ namespace ThoNohT.NohBoard.Forms
 
             var targetW = Math.Max(1, (int)Math.Round(GlobalSettings.CurrentDefinition.Width * scale));
             var targetH = Math.Max(1, (int)Math.Round(GlobalSettings.CurrentDefinition.Height * scale));
+
+            // Keep the window comfortably inside the active monitor (e.g. 14" laptops at 125%-150% DPI).
+            var workArea = Screen.FromControl(this).WorkingArea;
+            var maxFitW = (int)(workArea.Width * 0.92);
+            var maxFitH = (int)(workArea.Height * 0.85);
+            if (targetW > maxFitW || targetH > maxFitH)
+            {
+                var fitScale = Math.Min((double)maxFitW / GlobalSettings.CurrentDefinition.Width, (double)maxFitH / GlobalSettings.CurrentDefinition.Height);
+                fitScale = Math.Max(MinWindowScale, fitScale);
+                targetW = Math.Max(1, (int)Math.Round(GlobalSettings.CurrentDefinition.Width * fitScale));
+                targetH = Math.Max(1, (int)Math.Round(GlobalSettings.CurrentDefinition.Height * fitScale));
+            }
+
             this.ClientSize = new Size(targetW, targetH);
             this.Invalidate();
         }
