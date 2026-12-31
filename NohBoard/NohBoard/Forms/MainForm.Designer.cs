@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (C) 2016 by Eric Bataille <e.c.p.bataille@gmail.com>
 
 This program is free software: you can redistribute it and/or modify
@@ -51,6 +51,7 @@ namespace ThoNohT.NohBoard.Forms
             this.MainMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.mnuSettings = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuKeyboards = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuAlwaysOnTop = new System.Windows.Forms.ToolStripMenuItem();
             this.MainMenuSep2 = new System.Windows.Forms.ToolStripSeparator();
             this.mnuToggleEditMode = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuUpdateTextPosition = new System.Windows.Forms.ToolStripMenuItem();
@@ -99,6 +100,7 @@ namespace ThoNohT.NohBoard.Forms
             this.MainMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuSettings,
             this.mnuKeyboards,
+            this.mnuAlwaysOnTop,
             this.MainMenuSep2,
             this.mnuToggleEditMode,
             this.mnuUpdateTextPosition,
@@ -120,7 +122,7 @@ namespace ThoNohT.NohBoard.Forms
             this.mnuUpdate,
             this.mnuGenerateLog});
             this.MainMenu.Name = "MainMenu";
-            this.MainMenu.Size = new System.Drawing.Size(203, 424);
+            this.MainMenu.Size = new System.Drawing.Size(203, 446);
             this.MainMenu.Opening += new System.ComponentModel.CancelEventHandler(this.MainMenu_Opening);
             // 
             // mnuSettings
@@ -136,6 +138,14 @@ namespace ThoNohT.NohBoard.Forms
             this.mnuKeyboards.Size = new System.Drawing.Size(202, 22);
             this.mnuKeyboards.Text = "&Load Keyboard";
             this.mnuKeyboards.Click += new System.EventHandler(this.mnuLoadKeyboard_Click);
+            // 
+            // mnuAlwaysOnTop
+            // 
+            this.mnuAlwaysOnTop.CheckOnClick = true;
+            this.mnuAlwaysOnTop.Name = "mnuAlwaysOnTop";
+            this.mnuAlwaysOnTop.Size = new System.Drawing.Size(202, 22);
+            this.mnuAlwaysOnTop.Text = "&Always on Top (Pin Window)";
+            this.mnuAlwaysOnTop.Click += new System.EventHandler(this.mnuAlwaysOnTop_Click);
             // 
             // MainMenuSep2
             // 
@@ -421,6 +431,7 @@ namespace ThoNohT.NohBoard.Forms
         private System.Windows.Forms.Timer UpdateTimer;
         private System.Windows.Forms.ContextMenuStrip MainMenu;
         private System.Windows.Forms.ToolStripMenuItem mnuKeyboards;
+        private System.Windows.Forms.ToolStripMenuItem mnuAlwaysOnTop;
         private System.Windows.Forms.ToolStripMenuItem mnuSettings;
         private System.Windows.Forms.ToolStripSeparator MainMenuSep1;
         private System.Windows.Forms.ToolStripMenuItem mnuToggleEditMode;

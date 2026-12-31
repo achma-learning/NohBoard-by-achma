@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (C) 2016 by Eric Bataille <e.c.p.bataille@gmail.com>
 
 This program is free software: you can redistribute it and/or modify
@@ -84,6 +84,7 @@ namespace ThoNohT.NohBoard.Forms
             this.chkMouseFromCenter.Checked = GlobalSettings.Settings.MouseFromCenter;
 
             this.txtTitle.Text = GlobalSettings.Settings.WindowTitle;
+            this.chkAlwaysOnTop.Checked = GlobalSettings.Settings.AlwaysOnTop;
 
             this.udPressHold.Value = GlobalSettings.Settings.PressHold;
 
@@ -138,6 +139,10 @@ namespace ThoNohT.NohBoard.Forms
                 "Fill in if you want a custom window title." + nl
                 + "If left empty, the default window title of \"NohBoard + version number\" will be shown.");
 
+            tooltip.SetToolTip(
+                this.chkAlwaysOnTop,
+                "Keep the NohBoard window pinned above all other windows.");
+
             tooltip.SetToolTip(this.udPressHold, "TODO: Tooltip about holding presses.");
         }
 
@@ -168,6 +173,7 @@ namespace ThoNohT.NohBoard.Forms
             MouseState.SetMouseFromCenter(GlobalSettings.Settings.MouseFromCenter, Screen.AllScreens.Select(x => (x.Bounds, getCenter(x.Bounds))).ToList());
 
             GlobalSettings.Settings.WindowTitle = this.txtTitle.Text;
+            GlobalSettings.Settings.AlwaysOnTop = this.chkAlwaysOnTop.Checked;
 
             GlobalSettings.Settings.PressHold = (int)this.udPressHold.Value;
 

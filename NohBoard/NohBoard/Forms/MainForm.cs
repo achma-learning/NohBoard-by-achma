@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (C) 2016 by Eric Bataille <e.c.p.bataille@gmail.com>
 
 This program is free software: you can redistribute it and/or modify
@@ -397,9 +397,10 @@ namespace ThoNohT.NohBoard.Forms
                 }
                 catch
                 {
+                    var failedStyle = GlobalSettings.Settings.LoadedStyle;
                     GlobalSettings.Settings.LoadedStyle = null;
                     MessageBox.Show(
-                        $"Failed to load style {GlobalSettings.Settings.LoadedStyle}, loading default style.",
+                        $"Failed to load style {failedStyle}, loading default style.",
                         "Error loading style.");
                 }
 
@@ -471,8 +472,21 @@ namespace ThoNohT.NohBoard.Forms
 
             var title = GlobalSettings.Settings.WindowTitle;
             this.Text = string.IsNullOrWhiteSpace(title) ? $"NohBoard {Version.Get}" : title;
+            this.TopMost = GlobalSettings.Settings.AlwaysOnTop;
+            this.mnuAlwaysOnTop.Checked = GlobalSettings.Settings.AlwaysOnTop;
 
             this.LoadKeyboard();
+        }
+
+        /// <summary>
+        /// Toggles whether the NohBoard window stays on top of other windows (pinned).
+        /// </summary>
+        private void mnuAlwaysOnTop_Click(object sender, EventArgs e)
+        {
+            this.menuOpen = false;
+            GlobalSettings.Settings.AlwaysOnTop = this.mnuAlwaysOnTop.Checked;
+            this.TopMost = GlobalSettings.Settings.AlwaysOnTop;
+            GlobalSettings.Save();
         }
 
         /// <summary>
@@ -501,6 +515,7 @@ namespace ThoNohT.NohBoard.Forms
         private void MainMenu_Opening(object sender, System.ComponentModel.CancelEventArgs e)
         {
             this.menuOpen = true;
+            this.mnuAlwaysOnTop.Checked = GlobalSettings.Settings.AlwaysOnTop;
 
             this.mnuSaveDefinition.Enabled = GlobalSettings.CurrentDefinition != null;
             if (GlobalSettings.CurrentDefinition != null)

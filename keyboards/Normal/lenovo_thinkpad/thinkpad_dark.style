@@ -1,0 +1,131 @@
+{
+  "BackgroundColor": {
+    "Blue": 14,
+    "Green": 12,
+    "Red": 12
+  },
+  "BackgroundImageFileName": null,
+  "DefaultKeyStyle": {
+    "Loose": {
+      "Background": {
+        "Blue": 30,
+        "Green": 27,
+        "Red": 27
+      },
+      "BackgroundImageFileName": null,
+      "Font": {
+        "FontFamily": "Segoe UI",
+        "Size": 9.5,
+        "Style": 0
+      },
+      "Outline": {
+        "Blue": 56,
+        "Green": 50,
+        "Red": 50
+      },
+      "OutlineWidth": 1,
+      "ShowOutline": true,
+      "Text": {
+        "Blue": 252,
+        "Green": 250,
+        "Red": 250
+      }
+    },
+    "Pressed": {
+      "Background": {
+        "Blue": 247,
+        "Green": 245,
+        "Red": 245
+      },
+      "BackgroundImageFileName": null,
+      "Font": {
+        "FontFamily": "Segoe UI",
+        "Size": 9.5,
+        "Style": 0
+      },
+      "Outline": {
+        "Blue": 247,
+        "Green": 245,
+        "Red": 245
+      },
+      "OutlineWidth": 1,
+      "ShowOutline": true,
+      "Text": {
+        "Blue": 20,
+        "Green": 18,
+        "Red": 18
+      }
+    }
+  },
+  "DefaultMouseSpeedIndicatorStyle": {
+    "InnerColor": {
+      "Blue": 100,
+      "Green": 100,
+      "Red": 100
+    },
+    "OuterColor": {
+      "Blue": 255,
+      "Green": 255,
+      "Red": 255
+    },
+    "OutlineWidth": 1
+  },
+  "ElementStyles": [
+    {
+      "Key": 84,
+      "Value": {
+        "__type": "KeyStyle",
+        "Loose": {
+          "Background": {
+            "Blue": 32,
+            "Green": 28,
+            "Red": 218
+          },
+          "BackgroundImageFileName": null,
+          "Font": {
+            "FontFamily": "Segoe UI",
+            "Size": 8,
+            "Style": 0
+          },
+          "Outline": {
+            "Blue": 20,
+            "Green": 16,
+            "Red": 145
+          },
+          "OutlineWidth": 1,
+          "ShowOutline": true,
+          "Text": {
+            "Blue": 255,
+            "Green": 255,
+            "Red": 255
+          }
+        },
+        "Pressed": {
+          "Background": {
+            "Blue": 60,
+            "Green": 60,
+            "Red": 245
+          },
+          "BackgroundImageFileName": null,
+          "Font": {
+            "FontFamily": "Segoe UI",
+            "Size": 8,
+            "Style": 0
+          },
+          "Outline": {
+            "Blue": 120,
+            "Green": 120,
+            "Red": 255
+          },
+          "OutlineWidth": 1,
+          "ShowOutline": true,
+          "Text": {
+            "Blue": 255,
+            "Green": 255,
+            "Red": 255
+          }
+        }
+      }
+    }
+  ]
+}

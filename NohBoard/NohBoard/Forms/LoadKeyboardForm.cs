@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (C) 2016 by Eric Bataille <e.c.p.bataille@gmail.com>
 
 This program is free software: you can redistribute it and/or modify
@@ -347,15 +347,22 @@ namespace ThoNohT.NohBoard.Forms
             this.StyleList.Items.AddRange(this.globalStyles.Cast<object>().ToArray());
             this.StyleList.Items.AddRange(specificStyles.Cast<object>().ToArray());
 
-            // Try to retain the style.
+            // Try to retain the style on initial load, or prefer a keyboard-specific style when switching keyboards.
             var loadedStyle = GlobalSettings.Settings.LoadedStyle;
-            if (this.StyleList.Items.Count > 0) this.StyleList.SelectedIndex = 0;
-            if (loadedStyle != null)
+            if (this.loaded && specificStyles.Any())
             {
-                var styleIndex = this.FindStyleListIndex(loadedStyle);
-                if (styleIndex != -1)
+                this.StyleList.SelectedIndex = this.globalStyles.Count;
+            }
+            else if (this.StyleList.Items.Count > 0)
+            {
+                this.StyleList.SelectedIndex = 0;
+                if (loadedStyle != null)
                 {
-                    this.StyleList.SelectedIndex = styleIndex;
+                    var styleIndex = this.FindStyleListIndex(loadedStyle);
+                    if (styleIndex != -1)
+                    {
+                        this.StyleList.SelectedIndex = styleIndex;
+                    }
                 }
             }
         }

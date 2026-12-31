@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (C) 2016 by Eric Bataille <e.c.p.bataille@gmail.com>
 
 This program is free software: you can redistribute it and/or modify
@@ -83,6 +83,12 @@ namespace ThoNohT.NohBoard.Extra
         /// </summary>
         [DataMember]
         public string WindowTitle { get; set; } = "";
+
+        /// <summary>
+        /// Indicates whether the NohBoard window stays on top of other windows (pinned).
+        /// </summary>
+        [DataMember]
+        public bool AlwaysOnTop { get; set; } = false;
 
         #endregion General
 
@@ -181,26 +187,26 @@ namespace ThoNohT.NohBoard.Extra
         /// The category of the currently loaded keyboard file.
         /// </summary>
         [DataMember]
-        public string LoadedCategory { get; set; }
+        public string LoadedCategory { get; set; } = "Normal";
 
         /// <summary>
         /// The name of the currently loaded keyboard file.
         /// </summary>
         [DataMember]
-        public string LoadedKeyboard { get; set; }
+        public string LoadedKeyboard { get; set; } = "us_intl_basic";
 
         /// <summary>
         /// The name of the style that is currently loaded.
         /// </summary>
         [DataMember]
-        public string LoadedStyle { get; set; }
+        public string LoadedStyle { get; set; } = "default";
 
         /// <summary>
         /// Indicates whether the currently loaded style is loaded from the global folder or the
         /// keyboard definition folder.
         /// </summary>
         [DataMember]
-        public bool LoadedGlobalStyle { get; set; }
+        public bool LoadedGlobalStyle { get; set; } = true;
 
         /// <summary>
         /// The X position of the NohBoard window.

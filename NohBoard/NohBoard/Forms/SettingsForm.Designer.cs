@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (C) 2016 by Eric Bataille <e.c.p.bataille@gmail.com>
 
 This program is free software: you can redistribute it and/or modify
@@ -72,6 +72,7 @@ namespace ThoNohT.NohBoard.Forms
             this.rdbAlwaysCaps = new System.Windows.Forms.RadioButton();
             this.rdbFollowKeystate = new System.Windows.Forms.RadioButton();
             this.GeneralGroup = new System.Windows.Forms.GroupBox();
+            this.chkAlwaysOnTop = new System.Windows.Forms.CheckBox();
             this.lblTitle = new System.Windows.Forms.Label();
             this.txtTitle = new System.Windows.Forms.TextBox();
             this.TrapGroup.SuspendLayout();
@@ -90,7 +91,7 @@ namespace ThoNohT.NohBoard.Forms
             this.TrapGroup.Controls.Add(this.chkTrapKeyboard);
             this.TrapGroup.Controls.Add(this.chkTrapMouse);
             this.TrapGroup.Controls.Add(this.lblTrapping);
-            this.TrapGroup.Location = new System.Drawing.Point(206, 68);
+            this.TrapGroup.Location = new System.Drawing.Point(206, 92);
             this.TrapGroup.Name = "TrapGroup";
             this.TrapGroup.Size = new System.Drawing.Size(203, 136);
             this.TrapGroup.TabIndex = 1;
@@ -270,7 +271,7 @@ namespace ThoNohT.NohBoard.Forms
             // 
             // OkButton
             // 
-            this.OkButton.Location = new System.Drawing.Point(334, 306);
+            this.OkButton.Location = new System.Drawing.Point(334, 330);
             this.OkButton.Name = "OkButton";
             this.OkButton.Size = new System.Drawing.Size(75, 23);
             this.OkButton.TabIndex = 7;
@@ -281,7 +282,7 @@ namespace ThoNohT.NohBoard.Forms
             // CancelButton2
             // 
             this.CancelButton2.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.CancelButton2.Location = new System.Drawing.Point(253, 306);
+            this.CancelButton2.Location = new System.Drawing.Point(253, 330);
             this.CancelButton2.Name = "CancelButton2";
             this.CancelButton2.Size = new System.Drawing.Size(75, 23);
             this.CancelButton2.TabIndex = 6;
@@ -296,7 +297,7 @@ namespace ThoNohT.NohBoard.Forms
             this.CapitalizationGroup.Controls.Add(this.rdbAlwaysLower);
             this.CapitalizationGroup.Controls.Add(this.rdbAlwaysCaps);
             this.CapitalizationGroup.Controls.Add(this.rdbFollowKeystate);
-            this.CapitalizationGroup.Location = new System.Drawing.Point(10, 210);
+            this.CapitalizationGroup.Location = new System.Drawing.Point(10, 234);
             this.CapitalizationGroup.Name = "CapitalizationGroup";
             this.CapitalizationGroup.Size = new System.Drawing.Size(396, 91);
             this.CapitalizationGroup.TabIndex = 8;
@@ -368,14 +369,25 @@ namespace ThoNohT.NohBoard.Forms
             // 
             // GeneralGroup
             // 
+            this.GeneralGroup.Controls.Add(this.chkAlwaysOnTop);
             this.GeneralGroup.Controls.Add(this.lblTitle);
             this.GeneralGroup.Controls.Add(this.txtTitle);
             this.GeneralGroup.Location = new System.Drawing.Point(206, 12);
             this.GeneralGroup.Name = "GeneralGroup";
-            this.GeneralGroup.Size = new System.Drawing.Size(203, 50);
+            this.GeneralGroup.Size = new System.Drawing.Size(203, 74);
             this.GeneralGroup.TabIndex = 9;
             this.GeneralGroup.TabStop = false;
             this.GeneralGroup.Text = "General";
+            // 
+            // chkAlwaysOnTop
+            // 
+            this.chkAlwaysOnTop.AutoSize = true;
+            this.chkAlwaysOnTop.Location = new System.Drawing.Point(10, 46);
+            this.chkAlwaysOnTop.Name = "chkAlwaysOnTop";
+            this.chkAlwaysOnTop.Size = new System.Drawing.Size(160, 17);
+            this.chkAlwaysOnTop.TabIndex = 2;
+            this.chkAlwaysOnTop.Text = "Always on top (Pin window)";
+            this.chkAlwaysOnTop.UseVisualStyleBackColor = true;
             // 
             // lblTitle
             // 
@@ -399,7 +411,7 @@ namespace ThoNohT.NohBoard.Forms
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.CancelButton2;
-            this.ClientSize = new System.Drawing.Size(422, 342);
+            this.ClientSize = new System.Drawing.Size(422, 366);
             this.Controls.Add(this.GeneralGroup);
             this.Controls.Add(this.CapitalizationGroup);
             this.Controls.Add(this.CancelButton2);
@@ -451,6 +463,7 @@ namespace ThoNohT.NohBoard.Forms
         private Label lblFollowShift;
         private CheckBox chkFollowShiftCapsInsensitive;
         private GroupBox GeneralGroup;
+        private CheckBox chkAlwaysOnTop;
         private Label lblTitle;
         private TextBox txtTitle;
         private Label lblPresHoldDuration;

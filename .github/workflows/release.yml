@@ -1,0 +1,67 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.4.0)'
+        required: true
+        default: 'v1.4.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Determine version tag
+        id: version
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ github.event.inputs.tag }}" } else { "${{ github.ref_name }}" }
+          echo "tag=$tag" >> $env:GITHUB_OUTPUT
+
+      - name: Publish NohBoard (win-x64 self-contained)
+        shell: pwsh
+        run: |
+          dotnet publish NohBoard/NohBoard/NohBoard.csproj -c Release -r win-x64 --self-contained true -p:AppVersion=${{ steps.version.outputs.tag }} -o publish-sc
+
+      - name: Package improved release zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/improved | Out-Null
+          Copy-Item publish-sc/NohBoard.exe dist/improved/
+          Copy-Item -Recurse keyboards dist/improved/keyboards
+          Compress-Archive -Path dist/improved/* -DestinationPath "dist/NohBoard-by-achma-${{ steps.version.outputs.tag }}.zip" -Force
+
+      - name: Download original NohBoard v1.3.0 release
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/ThoNohT/NohBoard/releases/download/v1.3.0/NohBoard-ReWrite-v1.3.0.zip" -OutFile "dist/NohBoard-ReWrite-v1.3.0.zip"
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $tag = "${{ steps.version.outputs.tag }}"
+          $improved = "dist/NohBoard-by-achma-$tag.zip"
+          $original = "dist/NohBoard-ReWrite-v1.3.0.zip"
+          gh release upload $tag $improved $original --clobber
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag $improved $original --title "NohBoard by achma $tag" --generate-notes
+          }
