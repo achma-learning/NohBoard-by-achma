@@ -52,7 +52,7 @@ _Last synced: 2026-12-31 @ 8297c88_
 - **Skip on cleanup passes:** `NohBoard/clipper_library/clipper.cs` (third-party geometry engine) and `NohBoard/Hooking/Interop/` (low-level Win32 P/Invoke structs).
 
 ## 7. Current State
-- **Last shipped:** `v1.6.0` (`c14cb4f`) — Aspect-ratio-locked diagonal mouse resizing (`WM_SIZING`, persisted `WindowScale`, right-click **Reset Window Size (100%)**) and redesigned smooth-rounded Apple MacBook keycaps.
+- **Last shipped:** `v1.6.2` (`b1a2609`) — Both square and squircle variants for Apple MacBook (`apple_macbook`, `apple_macbook_square`) and Lenovo ThinkPad (`lenovo_thinkpad`, `lenovo_thinkpad_squircle`), 14" screen sizing & working-area fit, and aspect-locked diagonal mouse resizing.
 - **Working on now:** Idle — ready for next request.
 - **Next up:** See [`TRAJECTORY.md`](./TRAJECTORY.md).
 

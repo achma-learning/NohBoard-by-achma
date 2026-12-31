@@ -17,10 +17,10 @@ _Changes since the last version._
 
 ---
 
-## [v1.6.2] — 2026-12-31
+## [v1.6.2] — 2026-12-31 — tag v1.6.2 (b1a2609) ✅ known good
 
 ### Added
-- Square & squircle variants for both Apple MacBook (`apple_macbook` squircle + `apple_macbook_square` simple square with bold font) and Lenovo ThinkPad (`lenovo_thinkpad` simple square + `lenovo_thinkpad_squircle` rounded squircle, both with big bold font and red TrackPoint), all sized for 14" laptop screens and scalable to 24"+ monitors.
+- Square & squircle variants for both Apple MacBook (`apple_macbook` squircle + `apple_macbook_square` simple square with bold font) and Lenovo ThinkPad (`lenovo_thinkpad` simple square + `lenovo_thinkpad_squircle` rounded squircle, both with big bold font and red TrackPoint), all sized for 14" laptop screens and scalable to 24"+ monitors. `(b1a2609)`
 
 ---
 
@@ -115,7 +115,9 @@ _Changes since the last version._
 
 ---
 
-[Unreleased]: https://github.com/achma-learning/NohBoard-by-achma/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/achma-learning/NohBoard-by-achma/compare/v1.6.2...HEAD
+[v1.6.2]: https://github.com/achma-learning/NohBoard-by-achma/compare/v1.6.1...v1.6.2
+[v1.6.1]: https://github.com/achma-learning/NohBoard-by-achma/compare/v1.6.0...v1.6.1
 [v1.6.0]: https://github.com/achma-learning/NohBoard-by-achma/compare/v1.5.0...v1.6.0
 [v1.5.0]: https://github.com/achma-learning/NohBoard-by-achma/compare/v1.4.1...v1.5.0
 [v1.4.1]: https://github.com/achma-learning/NohBoard-by-achma/compare/v1.4.0...v1.4.1
