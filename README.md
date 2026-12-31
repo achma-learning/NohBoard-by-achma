@@ -1,117 +1,61 @@
-i have another idea, how about analyse this repo using claude-code and then creating a userscript that add a visual keyboard to 10f website and all internet website, 
- make two userscript variant, 
- variant 1 : work only on 10f fingers and similar website, but mainly 10f fingers , and it add a new button https://10fastfingers.com/typing-test/english#panel4 , that dispaly a keyboard and add a checkbox to make it dragable , and ability to custominze keyboard layout and color inside the panel
+# NohBoard by achma
 
- variant 2 : userscript add a resizable keyboard on every page with hub like style that display current typing speed inpsired from this userscript : "github.com/wRadion/10FFLiveWPMScript"
+> A lightweight Windows on-screen keyboard that lights up every key you press, tuned for typists and touch typers.
 
- ---
-Analyse de la Licence GNU GPL v2
-Bonjour Mohamed-Aymane ! Cette licence est la GNU General Public License version 2 (GPL v2), une licence open source "copyleft" créée par la Free Software Foundation (FSF) en 1991. Elle garantit les quatre libertés fondamentales du logiciel libre : exécuter, étudier, redistribuer et modifier le code. Contrairement aux licences permissives (comme MIT), la GPL impose que toute œuvre dérivée reste sous GPL (obligation de partage du code source).
+**Quick start:** 1. Download the Installer or Portable ZIP from [Releases](https://github.com/achma-learning/NohBoard-by-achma/releases/latest) · 2. Run `NohBoard.exe` · 3. A dark QWERTY keyboard appears immediately — right-click to pin it on top or switch layouts.
 
-Permissions clés pour ton cas (fork GitHub + modifications)
-Section 2 : Tu peux librement modifier le code (créer un "work based on the Program"). C'est parfait pour ton fork !
+_TODO: add a screenshot or GIF showing the dark keyboard overlay_
 
-Conditions obligatoires lors de la redistribution (GitHub, etc.) :
+## What it is
 
-Obligation	Détails
-Notices de modification (2a)	Ajoute des commentaires visibles dans les fichiers modifiés : "Modifié par [Ton nom] le [date]".
-Licence entière (2b)	Ton fork doit rester sous GPL v2 (ou version ultérieure si autorisé). Fournis le code source complet à quiconque reçoit ton code.
-Avertissement interactif (2c)	Si le programme est interactif, affiche un message avec copyright, absence de garantie et lien vers la GPL.
-Source code (Section 3)	Distribue le code source avec les binaires, ou offre-le gratuitement (ex. via GitHub).
-Fork GitHub : Totalement autorisé (Section 1). Ton repo fork hérite automatiquement de la GPL.
+This is an updated fork of [ThoNohT/NohBoard](https://github.com/ThoNohT/NohBoard) rebuilt on .NET 8 for Windows touch typers. Unlike the original release — which opens as a blank blue window with no keyboard loaded — this version launches straight into a compact dark QWERTY layout (`Normal/us_intl_basic`) with no mouse clutter. It also adds an **Always on Top** pin toggle, in-app update checks, and minimal dark keyboards modeled after an Apple MacBook, Lenovo ThinkPad (red TrackPoint included), and Logitech MX Keys Mini.
 
-Ce que tu NE peux PAS faire
-Changer la licence (ex. passer à MIT ou propriétaire) : Toute distribution doit rester GPL (Section 4).
+## Install & run
 
-Ajouter des restrictions (Section 6).
+### Download (Windows 10/11, 64-bit — no .NET install needed)
+Grab the latest release from [GitHub Releases](https://github.com/achma-learning/NohBoard-by-achma/releases/latest):
+- **Installer (`NohBoard-by-achma-v*-Setup.exe`):** Standard Windows setup with Start Menu shortcut, optional Desktop / Startup shortcuts, and uninstaller. Settings save to `%AppData%\NohBoard\NohBoard.json`.
+- **Portable (`NohBoard-by-achma-v*-Portable.zip`):** Unzip anywhere and run `NohBoard.exe`. Keeps `NohBoard.json` right inside the folder (controlled by `portable.txt`).
+- **Original upstream (`NohBoard-ReWrite-v1.3.0.zip`):** Also bundled on every release page for reference.
 
-Distribuer sans source code (sauf exceptions précises).
+### Build from source (requires .NET 8 SDK)
+```bash
+git clone https://github.com/achma-learning/NohBoard-by-achma.git
+cd NohBoard-by-achma
+dotnet run --project NohBoard/NohBoard/NohBoard.csproj
+```
 
-Comment appliquer à ton nouveau programme (section "How to Apply")
-Ajoute ceci en haut de chaque fichier source modifié :
+To build a self-contained single-file Windows `.exe`:
+```bash
+dotnet publish NohBoard/NohBoard/NohBoard.csproj -c Release -r win-x64 --self-contained true -o publish-sc
+```
 
-text
-NomDuProgramme version X, Copyright (C) 2026 Mohamed-Aymane ACHEGHNED
+## Usage
 
-Ce programme est un logiciel libre ; vous pouvez le redistribuer ou le modifier suivant les termes de la GNU General Public License telle que publiée par la Free Software Foundation ; soit la version 2 de la License, ou (à votre option) toute version ultérieure.
+Everything lives in the **right-click menu** anywhere on the keyboard window:
+1. **Pin above other windows:** Right-click → **Always on Top (Pin Window)** (also in **Settings → General**). Your choice is remembered next time you open the app.
+2. **Switch keyboard look:** Right-click → **Load Keyboard** → pick **Normal** and choose:
+   - `us_intl_basic` — default compact QWERTY (dark buttons, crisp white `Segoe UI` Bold text)
+   - `apple_macbook` — minimal MacBook dark layout
+   - `lenovo_thinkpad` — minimal ThinkPad X1 Carbon layout with the red TrackPoint
+   - `logitech_mx_keys_mini` — minimal compact Logitech MX Keys Mini layout
+3. **Check for updates:** Right-click → **Check for Updates...** to check this repo's latest GitHub Release from inside the app.
 
-Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS AUCUNE GARANTIE, sans même la garantie marchande ou d'adéquation à un usage particulier. Consultez la GNU General Public License pour plus de détails.
+## What's new
 
-Vous devez avoir reçu une copie de la GNU General Public License avec ce programme ; si ce n'est pas le cas, écrivez à la Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
-Exemple pour un programme interactif (au démarrage) :
+- **v1.5.0** — added Windows Installer (`Setup.exe`), Portable ZIP mode, and right-click **Check for Updates...** against this repo. [Full changelog →](./CHANGELOG.md)
 
-text
-MonProgramme v1.0, Copyright (C) 2026 Mohamed-Aymane ACHEGHNED
-Ce logiciel est fourni SANS GARANTIE ; tapez 'warranty' pour détails. Logiciel libre sous GPL ; tapez 'license' pour conditions.
-Résumé pour tes modifications
-Étape	Action
-1. Modifier	Librement dans ton fork.
-2. Commit	Ajoute notices de changement + copyright personnel.
-3. Push GitHub	Le repo reste GPL v2 ; source publique.
-4. Distribuer	Fournis GPL complète + source.
-Tu es 100% autorisé à modifier et redistribuer via GitHub, tant que tu respectes ces règles. C'est conçu pour ça ! Sources officielles : GNU.org GPL v2.
+## Why I built this
 
-As-tu des détails sur le projet (langage, type de mods) pour que je t'aide à générer les notices exactes ?
- ---
-
-
-# NohBoard
-
-NohBoard is a keyboard visualization program. I know certain applications already exist that do just this, display your keyboard on-screen. And even more probably. However, so far I have found none that were both free and easy to use. That's where this program came in, I made it to be free and easy to use, without any fancy graphics, and easily capturable (possibly with chroma key). Furthermore, it's very customizable.
-
-## Rewrite
-
-An initial version was made in C++, this originated from the desire to make something with graphics, and what I knew was [OBS](http://github.com/jp9000/OBS), now replaced by [OBS Studio](http://github.com/jp9000/obs-studio). That's why I started in the same spirit, using C++, and rendering with DirectX. However, having spent most of my time on C# during at least the last decade or so, I decided that I would be much more able to create awesome things in this language. That's when I re-started. Rather than using DirectX, I switched to GDI+, as we're Windows only (I'm sorry, but I just really don't use any other OS, and so far it is still the go-to OS for gaming). No really fancy graphics are required, no 3D is required. This also makes it easier to capture, as a simple window capture in OBS will do the trick now, rather than having to fiddle with game capture which might not work due to a game typically being run at the same time as NohBoard.
-
-## Contributors
-
-**Maintainer / original author**
-- Eric "ThoNohT" Bataille (e.c.p.bataille@gmail.com) - Original author
-
-**Contributors**
-- Marius "Buttercak3" Becker - Various bugfixes
-- Ivan "YaLTeR" Molodetskikh - Added the scroll counter *(NohBoard classic)*
-- Michal Mitter - Added button outline *(NohBoard classic)*
-
-**Keyboard layouts**
-- BaronBargy
-- Burning Fish
-- Cloudwolf
-- Daigtas
-- Floatingthru
-- HAJohnny
-- Helixia
-- joao7yt
-- kernel1337
-- Krazy
-- layarion
-- MCCrafterTV
-- MtB1980
-- TicTacFoe
-- ToxicMirror
-- WayZHC
-- wingsltd
-- zolia
-- SirDifferential
-- flyingmongoose
-- JapanYoshi
-- dchitra
-
-If you want to contribute, either with code, with keyboard definitions or keyboard styles, feel free to fork this repository and provide your changes via a pull request, or other means of submitting your changes back to me.
-
-## Changelog
-
-For the changelog, see the [Releases](https://github.com/ThoNohT/NohBoard/releases) page.
-
-## Full Documentation
-
-See the [Wiki](https://github.com/ThoNohT/NohBoard/wiki) for full documentation.
-
-## Donations
-
-Donations are neither required nor requested. They are, however, always appreciated, and due to some demand, there now is the possibility to [donate](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=FFB9XFRWE5EK2).
-Note that donations are to be made purely for appreciation of performed work, and not as a means of prioritizing or requesting future work. They will not in any way impact the speed or order in which features are implemented.
+Original NohBoard is great for OBS streamers, but if you just want a clean visual keyboard while practicing touch typing, it takes too many clicks every time — blank blue box on launch, no window pin, and no sleek dark laptop layouts. I forked it so it works how a typist expects on the first launch.
 
 ## License
 
-NohBoard is licensed under the GPL version 2. The license agreement is attached in this repository and can be found [here](https://github.com/ThoNohT/NohBoard/blob/master/LICENSE).
+GNU General Public License v2.0 — see [`LICENSE`](./LICENSE). Original NohBoard by Eric "ThoNohT" Bataille; fork maintained by `achma-learning`.
+
+## See also
+
+- [`CONTEXT.md`](./CONTEXT.md) — for AI assistants joining the project
+- [`CHANGELOG.md`](./CHANGELOG.md) — what shipped when
+- [`TRAJECTORY.md`](./TRAJECTORY.md) — the final goal and the to-do list
+- [`RELEASE.md`](./RELEASE.md) — downloads, rollback, and how to release
