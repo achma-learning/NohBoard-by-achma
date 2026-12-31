@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag (e.g. v1.4.0)'
+        description: 'Release tag (e.g. v1.5.0)'
         required: true
-        default: 'v1.4.0'
+        default: 'v1.5.0'
 
 permissions:
   contents: write
@@ -33,20 +33,34 @@ jobs:
         shell: pwsh
         run: |
           $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ github.event.inputs.tag }}" } else { "${{ github.ref_name }}" }
+          $ver = $tag.TrimStart('v')
           echo "tag=$tag" >> $env:GITHUB_OUTPUT
+          echo "ver=$ver" >> $env:GITHUB_OUTPUT
 
       - name: Publish NohBoard (win-x64 self-contained)
         shell: pwsh
         run: |
           dotnet publish NohBoard/NohBoard/NohBoard.csproj -c Release -r win-x64 --self-contained true -p:AppVersion=${{ steps.version.outputs.tag }} -o publish-sc
 
-      - name: Package improved release zip
+      - name: Package portable release zip
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path dist/improved | Out-Null
-          Copy-Item publish-sc/NohBoard.exe dist/improved/
-          Copy-Item -Recurse keyboards dist/improved/keyboards
-          Compress-Archive -Path dist/improved/* -DestinationPath "dist/NohBoard-by-achma-${{ steps.version.outputs.tag }}.zip" -Force
+          New-Item -ItemType Directory -Force -Path dist/portable | Out-Null
+          Copy-Item publish-sc/NohBoard.exe dist/portable/
+          Copy-Item -Recurse keyboards dist/portable/keyboards
+          Set-Content -Path dist/portable/portable.txt -Value "Portable mode enabled: settings are stored in this folder as NohBoard.json."
+          Compress-Archive -Path dist/portable/* -DestinationPath "dist/NohBoard-by-achma-${{ steps.version.outputs.tag }}-Portable.zip" -Force
+
+      - name: Build Windows Installer (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = Get-Command iscc -ErrorAction SilentlyContinue
+          if (-not $iscc) {
+            $isccPath = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          } else {
+            $isccPath = $iscc.Source
+          }
+          & $isccPath "/DAppVersion=${{ steps.version.outputs.ver }}" "installer\NohBoard.iss"
 
       - name: Download original NohBoard v1.3.0 release
         shell: pwsh
@@ -59,28 +73,26 @@ jobs:
         shell: pwsh
         run: |
           $tag = "${{ steps.version.outputs.tag }}"
-          $improved = "dist/NohBoard-by-achma-$tag.zip"
+          $portable = "dist/NohBoard-by-achma-$tag-Portable.zip"
+          $installer = "dist/NohBoard-by-achma-$tag-Setup.exe"
           $original = "dist/NohBoard-ReWrite-v1.3.0.zip"
           $notes = @(
             "## What's New in $tag",
             "",
-            "- **Always on Top (Pin Window)**: Right-click anywhere in the app and toggle **Always on Top (Pin Window)** (also available in **Settings -> General**), persisted across restarts.",
-            "- **Default First-Launch Keyboard**: Automatically loads **Normal -> ``us_intl_basic``** (compact QWERTY without mouse, ideal for typists and touch typers) with ``global: default`` on first launch.",
-            "- **New Minimal Dark-Button Keyboards** (QWERTY, no mouse, no laptop chassis/trackpad):",
-            "  - **Apple MacBook** (``Normal/apple_macbook`` + ``macbook_dark`` style)",
-            "  - **Lenovo ThinkPad** (``Normal/lenovo_thinkpad`` + ``thinkpad_dark`` style with iconic red TrackPoint)",
-            "  - **Logitech MX Keys Mini** (``Normal/logitech_mx_keys_mini`` + ``mx_keys_mini_dark`` style)",
-            "  - **Global Dark Theme** (``global: dark`` style usable with any keyboard)",
-            "- **Smart Style Auto-Selection**: Selecting a keyboard that ships with its own custom style automatically applies it.",
-            "- **.NET 8 Self-Contained Build**: Single-file Windows x64 executable with no separate runtime install needed.",
+            "- **Installer & Portable Editions**: Choose between the Windows Installer (``Setup.exe`` with Start Menu, optional Desktop & Startup shortcuts, and Uninstaller) or the Portable ZIP (stores ``NohBoard.json`` next to ``NohBoard.exe``).",
+            "- **In-App Update Checker**: Right-click anywhere in NohBoard -> **Check for Updates...** to check this repository's GitHub Releases directly from inside the app.",
+            "- **Always on Top (Pin Window)**: Right-click -> **Always on Top (Pin Window)** (also in **Settings -> General**), persisted across restarts.",
+            "- **Optimized Default Theme & First-Launch Keyboard**: Opens directly into **Normal -> ``us_intl_basic``** (compact QWERTY, no mouse) with a dark MacBook/ThinkPad-inspired palette and crisp ``Segoe UI`` Bold typography.",
+            "- **Minimal Dark Keyboards**: **Apple MacBook** (``apple_macbook``), **Lenovo ThinkPad** (``lenovo_thinkpad`` with red TrackPoint), **Logitech MX Keys Mini** (``logitech_mx_keys_mini``), plus a global **``dark``** style.",
             "",
             "## Included Downloads",
-            "- **``NohBoard-by-achma-$tag.zip``** - Up-to-date improved version (unzip and run ``NohBoard.exe``).",
+            "- **``NohBoard-by-achma-$tag-Setup.exe``** - Windows Installer (installable edition, per-user settings in ``%AppData%\NohBoard``).",
+            "- **``NohBoard-by-achma-$tag-Portable.zip``** - Portable edition (unzip anywhere and run ``NohBoard.exe``).",
             "- **``NohBoard-ReWrite-v1.3.0.zip``** - Original upstream [ThoNohT/NohBoard v1.3.0](https://github.com/ThoNohT/NohBoard/releases/download/v1.3.0/NohBoard-ReWrite-v1.3.0.zip) release."
           ) -join "`n"
           gh release view $tag 2>$null
           if ($LASTEXITCODE -eq 0) {
-            gh release upload $tag $improved $original --clobber
+            gh release upload $tag $installer $portable $original --clobber
           } else {
-            gh release create $tag $improved $original --title "NohBoard by achma $tag" --notes $notes
+            gh release create $tag $installer $portable $original --title "NohBoard by achma $tag" --notes $notes
           }

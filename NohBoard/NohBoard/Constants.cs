@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (C) 2016 by Eric Bataille <e.c.p.bataille@gmail.com>
 
 This program is free software: you can redistribute it and/or modify
@@ -63,9 +63,31 @@ namespace ThoNohT.NohBoard
         public static Graphics G => Graphics.FromHwndInternal(new Form().Handle);
 
         /// <summary>
-        /// The filename of the settings file.
+        /// The GitHub repository releases page URL.
         /// </summary>
-        public static string SettingsFilename => "NohBoard.json";
+        public const string ReleasesUrl = "https://github.com/achma-learning/NohBoard-by-achma/releases";
+
+        /// <summary>
+        /// The GitHub API endpoint for checking the latest release.
+        /// </summary>
+        public const string LatestReleaseApiUrl = "https://api.github.com/repos/achma-learning/NohBoard-by-achma/releases/latest";
+
+        /// <summary>
+        /// Indicates whether NohBoard is running in portable mode (portable.txt or NohBoard.json next to executable).
+        /// </summary>
+        public static bool IsPortable =>
+            File.Exists(Path.Combine(ExePath, "portable.txt")) ||
+            File.Exists(Path.Combine(ExePath, "NohBoard.json"));
+
+        /// <summary>
+        /// The full path to the settings file. Uses the executable directory in portable mode, or %AppData%\NohBoard when installed.
+        /// </summary>
+        public static string SettingsFilename => IsPortable
+            ? Path.Combine(ExePath, "NohBoard.json")
+            : Path.Combine(
+                System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData),
+                "NohBoard",
+                "NohBoard.json");
 
         /// <summary>
         /// Returns the path this executable is running in.

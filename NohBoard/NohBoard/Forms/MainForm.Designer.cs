@@ -82,6 +82,7 @@ namespace ThoNohT.NohBoard.Forms
             this.mnuSaveToGlobalStyleName = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuSaveStyleAs = new System.Windows.Forms.ToolStripMenuItem();
             this.MainMenuSep3 = new System.Windows.Forms.ToolStripSeparator();
+            this.mnuCheckForUpdates = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuExit = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuUpdate = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuGenerateLog = new System.Windows.Forms.ToolStripMenuItem();
@@ -118,11 +119,12 @@ namespace ThoNohT.NohBoard.Forms
             this.mnuSaveDefinition,
             this.mnuSaveStyle,
             this.MainMenuSep3,
-            this.mnuExit,
+            this.mnuCheckForUpdates,
             this.mnuUpdate,
+            this.mnuExit,
             this.mnuGenerateLog});
             this.MainMenu.Name = "MainMenu";
-            this.MainMenu.Size = new System.Drawing.Size(203, 446);
+            this.MainMenu.Size = new System.Drawing.Size(203, 468);
             this.MainMenu.Opening += new System.ComponentModel.CancelEventHandler(this.MainMenu_Opening);
             // 
             // mnuSettings
@@ -373,6 +375,13 @@ namespace ThoNohT.NohBoard.Forms
             this.MainMenuSep3.Name = "MainMenuSep3";
             this.MainMenuSep3.Size = new System.Drawing.Size(199, 6);
             // 
+            // mnuCheckForUpdates
+            // 
+            this.mnuCheckForUpdates.Name = "mnuCheckForUpdates";
+            this.mnuCheckForUpdates.Size = new System.Drawing.Size(202, 22);
+            this.mnuCheckForUpdates.Text = "Check for &Updates...";
+            this.mnuCheckForUpdates.Click += new System.EventHandler(this.mnuCheckForUpdates_Click);
+            // 
             // mnuExit
             // 
             this.mnuExit.Name = "mnuExit";
@@ -386,6 +395,7 @@ namespace ThoNohT.NohBoard.Forms
             this.mnuUpdate.Size = new System.Drawing.Size(202, 22);
             this.mnuUpdate.Text = "Update available";
             this.mnuUpdate.Visible = false;
+            this.mnuUpdate.Click += new System.EventHandler(this.mnuUpdate_Click);
             // 
             // mnuGenerateLog
             // 
@@ -446,6 +456,7 @@ namespace ThoNohT.NohBoard.Forms
         private System.Windows.Forms.ToolStripMenuItem mnuEditKeyboardStyle;
         private System.Windows.Forms.ToolStripMenuItem mnuEditElementStyle;
         private System.Windows.Forms.ToolStripSeparator MainMenuSep3;
+        private System.Windows.Forms.ToolStripMenuItem mnuCheckForUpdates;
         private System.Windows.Forms.ToolStripMenuItem mnuSaveToGlobalStyleName;
         private System.Windows.Forms.Timer KeyCheckTimer;
         private System.Windows.Forms.ToolStripMenuItem mnuUpdate;

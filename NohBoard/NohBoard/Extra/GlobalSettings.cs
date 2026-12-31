@@ -239,6 +239,7 @@ namespace ThoNohT.NohBoard.Extra
         /// </summary>
         public static void Save()
         {
+            FileHelper.EnsurePathExists(Constants.SettingsFilename);
             FileHelper.Serialize(Constants.SettingsFilename, Settings);
         }
 

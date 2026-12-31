@@ -29,11 +29,9 @@ namespace ThoNohT.NohBoard.Forms
     using System.Drawing.Text;
     using System.Linq;
     using System.Net.Http;
-    using System.Runtime.Serialization.Json;
-    using System.Text;
+    using System.Text.Json;
     using System.Threading.Tasks;
     using System.Windows.Forms;
-    using System.Xml;
     using ThoNohT.NohBoard.Keyboard.Styles;
     using Version = NohBoard.Version;
 
@@ -78,40 +76,143 @@ namespace ThoNohT.NohBoard.Forms
         #region Version check
 
         /// <summary>
-        /// Attempts to retrieve the latest version from the update site.
+        /// Fetches the latest GitHub release information for this repository.
+        /// </summary>
+        private static async Task<VersionInfo> FetchLatestReleaseAsync()
+        {
+            using (var client = new HttpClient())
+            {
+                client.Timeout = TimeSpan.FromSeconds(10);
+                client.DefaultRequestHeaders.UserAgent.ParseAdd($"NohBoard-by-achma/{Version.Get}");
+                client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
+
+                var json = await client.GetStringAsync(Constants.LatestReleaseApiUrl);
+                using (var doc = JsonDocument.Parse(json))
+                {
+                    var root = doc.RootElement;
+                    var tag = root.TryGetProperty("tag_name", out var tagProp) ? tagProp.GetString() : null;
+                    var htmlUrl = root.TryGetProperty("html_url", out var urlProp) ? urlProp.GetString() : Constants.ReleasesUrl;
+
+                    if (VersionInfo.TryParseTag(tag, htmlUrl, out var versionInfo))
+                    {
+                        return versionInfo;
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Attempts to retrieve the latest version from GitHub Releases in the background.
         /// </summary>
         public Task GetLatestVersion()
         {
-            return new Task(
-                () =>
+            return Task.Run(async () =>
+            {
+                try
                 {
-                    var updateUrl =
-                        "https://gist.githubusercontent.com/ThoNohT/3181561f8148fb6b865f88714e975154/raw/nohboard_version.json";
-
-                    VersionInfo downloadVersionInfo(string url)
-                    {
-                        var serializer = new DataContractJsonSerializer(typeof(VersionInfo));
-                        using (var client = new HttpClient())
-                        using (var reader = JsonReaderWriterFactory.CreateJsonReader(
-                            client.GetStreamAsync(updateUrl).Result,
-                            Encoding.UTF8,
-                            XmlDictionaryReaderQuotas.Max,
-                            dictionaryReader => { }))
-                        {
-                            return (VersionInfo)serializer.ReadObject(reader);
-                        }
-                    }
-
-                    var versionInfo = downloadVersionInfo(updateUrl);
-
-                    if ((versionInfo.Major > Version.Major) ||
-                        (versionInfo.Major == Version.Major && versionInfo.Minor > Version.Minor) ||
-                        (versionInfo.Major == Version.Major && versionInfo.Minor == Version.Minor
-                         && versionInfo.Patch > Version.Patch))
+                    var versionInfo = await FetchLatestReleaseAsync();
+                    if (versionInfo != null && versionInfo.IsNewerThan(Version.Major, Version.Minor, Version.Patch))
                     {
                         this.latestVersion = versionInfo;
                     }
-                });
+                }
+                catch
+                {
+                    // Ignore background update check errors (e.g. offline).
+                }
+            });
+        }
+
+        /// <summary>
+        /// Opens the GitHub Releases page in the user's default browser.
+        /// </summary>
+        private static void OpenReleasesPage(string url = null)
+        {
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = string.IsNullOrWhiteSpace(url) ? Constants.ReleasesUrl : url,
+                UseShellExecute = true
+            });
+        }
+
+        /// <summary>
+        /// Manually checks GitHub Releases for a newer version of NohBoard.
+        /// </summary>
+        private async void mnuCheckForUpdates_Click(object sender, EventArgs e)
+        {
+            this.menuOpen = false;
+            this.mnuCheckForUpdates.Enabled = false;
+            try
+            {
+                var versionInfo = await FetchLatestReleaseAsync();
+                if (versionInfo == null)
+                {
+                    MessageBox.Show(
+                        this,
+                        "Could not read the latest release information from GitHub.",
+                        "Check for Updates",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (versionInfo.IsNewerThan(Version.Major, Version.Minor, Version.Patch))
+                {
+                    this.latestVersion = versionInfo;
+                    var result = MessageBox.Show(
+                        this,
+                        $"A new version ({versionInfo.Format()}) is available!{Environment.NewLine}" +
+                        $"You are currently running {Version.Get}.{Environment.NewLine}{Environment.NewLine}" +
+                        "Would you like to open the GitHub Releases page to download it?",
+                        "Update Available",
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Information);
+
+                    if (result == DialogResult.Yes)
+                    {
+                        OpenReleasesPage(versionInfo.ReleaseUrl);
+                    }
+                }
+                else
+                {
+                    MessageBox.Show(
+                        this,
+                        $"You are running the latest version ({Version.Get}).",
+                        "Up to Date",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                var result = MessageBox.Show(
+                    this,
+                    $"Unable to check for updates right now:{Environment.NewLine}{ex.Message}{Environment.NewLine}{Environment.NewLine}" +
+                    "Would you like to open the GitHub Releases page manually?",
+                    "Check for Updates",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning);
+
+                if (result == DialogResult.Yes)
+                {
+                    OpenReleasesPage();
+                }
+            }
+            finally
+            {
+                this.mnuCheckForUpdates.Enabled = true;
+            }
+        }
+
+        /// <summary>
+        /// Opens the release page for the newly detected version.
+        /// </summary>
+        private void mnuUpdate_Click(object sender, EventArgs e)
+        {
+            this.menuOpen = false;
+            OpenReleasesPage(this.latestVersion?.ReleaseUrl);
         }
 
         #endregion Version check
@@ -364,7 +465,7 @@ namespace ThoNohT.NohBoard.Forms
 
             this.Text = string.IsNullOrWhiteSpace(title) ? $"NohBoard {Version.Get}" : title;
 
-            this.GetLatestVersion().Start();
+            _ = this.GetLatestVersion();
 
             // Load a definition if possible.
             if (GlobalSettings.Settings.LoadedKeyboard != null && GlobalSettings.Settings.LoadedCategory != null)
@@ -557,9 +658,8 @@ namespace ThoNohT.NohBoard.Forms
 
             if (this.latestVersion != null && !this.mnuUpdate.Visible)
             {
-                this.mnuUpdate.Text = $"New version available: {this.latestVersion.Format()}.";
+                this.mnuUpdate.Text = $"New version available: {this.latestVersion.Format()}";
                 this.mnuUpdate.Visible = true;
-                this.mnuUpdate.Click += (s, ea) => { Process.Start(new ProcessStartInfo { FileName = "https://github.com/ThoNohT/NohBoard/releases", UseShellExecute = true }); };
             }
 
             this.mnuMoveElement.Visible = this.relevantDefinition != null;
