@@ -17,7 +17,14 @@ _Changes since the last version._
 
 ---
 
-## [v1.6.1] — 2026-12-31
+## [v1.6.2] — 2026-12-31
+
+### Added
+- Square & squircle variants for both Apple MacBook (`apple_macbook` squircle + `apple_macbook_square` simple square with bold font) and Lenovo ThinkPad (`lenovo_thinkpad` simple square + `lenovo_thinkpad_squircle` rounded squircle, both with big bold font and red TrackPoint), all sized for 14" laptop screens and scalable to 24"+ monitors.
+
+---
+
+## [v1.6.1] — 2026-12-31 — tag v1.6.1 (e4dc482) ✅ known good
 
 ### Changed
 - Lenovo ThinkPad (`keyboards/Normal/lenovo_thinkpad/`) switched to clean square keys (`679×274`) with bigger bold white legends (`Segoe UI` Bold `13pt` main keys, `9.5pt` modifiers, `7.5pt`–`8.5pt` function/nav keys) and the iconic red TrackPoint.

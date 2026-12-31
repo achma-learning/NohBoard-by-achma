@@ -36,14 +36,14 @@ Everything lives in the **right-click menu** anywhere on the keyboard window:
 1. **Pin above other windows:** Right-click → **Always on Top (Pin Window)** (also in **Settings → General**). Your choice is remembered next time you open the app.
 2. **Switch keyboard look:** Right-click → **Load Keyboard** → pick **Normal** and choose:
    - `us_intl_basic` — default compact QWERTY (dark buttons, crisp white `Segoe UI` Bold text)
-   - `apple_macbook` — minimal MacBook dark layout
-   - `lenovo_thinkpad` — minimal ThinkPad X1 Carbon layout with the red TrackPoint
+   - `apple_macbook` / `apple_macbook_square` — minimal MacBook dark layout (squircle or simple square)
+   - `lenovo_thinkpad` / `lenovo_thinkpad_squircle` — minimal ThinkPad X1 Carbon layout with red TrackPoint (simple square or squircle)
    - `logitech_mx_keys_mini` — minimal compact Logitech MX Keys Mini layout
 3. **Check for updates:** Right-click → **Check for Updates...** to check this repo's latest GitHub Release from inside the app.
 
 ## What's new
 
-- **v1.6.0** — added diagonal mouse window resizing (aspect-locked, 30%–300%) and redesigned Apple MacBook keycaps with smooth rounded corners. [Full changelog →](./CHANGELOG.md)
+- **v1.6.2** — added both **square** and **squircle** keycap variants for Apple MacBook and Lenovo ThinkPad, optimized for 14" laptop screens (and scalable up to 24"+ via diagonal mouse resize). [Full changelog →](./CHANGELOG.md)
 
 ## Why I built this
 
