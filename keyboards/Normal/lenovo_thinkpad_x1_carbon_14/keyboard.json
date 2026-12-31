@@ -2229,7 +2229,7 @@
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 29,
-        "Y": 94
+        "Y": 92
       }
     },
     {
@@ -2353,7 +2353,7 @@
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 83,
-        "Y": 94
+        "Y": 92
       }
     },
     {
@@ -2477,7 +2477,7 @@
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 137,
-        "Y": 94
+        "Y": 92
       }
     },
     {
@@ -2601,7 +2601,7 @@
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 191,
-        "Y": 94
+        "Y": 92
       }
     },
     {
@@ -2725,7 +2725,7 @@
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 245,
-        "Y": 94
+        "Y": 92
       }
     },
     {
@@ -2849,7 +2849,7 @@
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 299,
-        "Y": 94
+        "Y": 92
       }
     },
     {
@@ -2973,7 +2973,7 @@
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 353,
-        "Y": 94
+        "Y": 92
       }
     },
     {
@@ -3097,7 +3097,7 @@
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 407,
-        "Y": 94
+        "Y": 92
       }
     },
     {
@@ -3221,7 +3221,7 @@
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 461,
-        "Y": 94
+        "Y": 92
       }
     },
     {
@@ -3345,7 +3345,7 @@
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 515,
-        "Y": 94
+        "Y": 92
       }
     },
     {
@@ -3469,7 +3469,7 @@
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 569,
-        "Y": 94
+        "Y": 92
       }
     },
     {
@@ -3593,7 +3593,7 @@
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 623,
-        "Y": 94
+        "Y": 92
       }
     },
     {
@@ -3717,7 +3717,7 @@
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 677,
-        "Y": 94
+        "Y": 92
       }
     },
     {
@@ -5329,7 +5329,7 @@
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 650,
-        "Y": 148
+        "Y": 146
       }
     },
     {
@@ -5453,7 +5453,7 @@
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 704,
-        "Y": 148
+        "Y": 146
       }
     },
     {
@@ -5577,7 +5577,7 @@
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 758,
-        "Y": 148
+        "Y": 146
       }
     },
     {
@@ -7029,7 +7029,7 @@
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 609,
-        "Y": 202
+        "Y": 200
       }
     },
     {
@@ -7153,7 +7153,7 @@
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 663,
-        "Y": 202
+        "Y": 200
       }
     },
     {
@@ -8437,7 +8437,7 @@
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 529,
-        "Y": 256
+        "Y": 254
       }
     },
     {
@@ -8561,7 +8561,7 @@
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 583,
-        "Y": 256
+        "Y": 254
       }
     },
     {
@@ -8685,7 +8685,7 @@
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 637,
-        "Y": 256
+        "Y": 254
       }
     },
     {
@@ -9174,8 +9174,8 @@
       "KeyCodes": [
         91
       ],
-      "Text": "Win",
-      "ShiftText": "Win",
+      "Text": "⊞",
+      "ShiftText": "⊞",
       "ChangeOnCaps": false,
       "TextPosition": {
         "X": 148,

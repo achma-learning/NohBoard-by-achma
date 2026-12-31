@@ -2990,7 +2990,7 @@
           "Font": {
             "DownloadUrl": null,
             "FontFamily": "Segoe UI",
-            "Size": 7.75,
+            "Size": 11.0,
             "Style": 0
           },
           "Outline": {
@@ -3017,7 +3017,7 @@
           "Font": {
             "DownloadUrl": null,
             "FontFamily": "Segoe UI",
-            "Size": 7.75,
+            "Size": 11.0,
             "Style": 0
           },
           "Outline": {
@@ -3750,12 +3750,12 @@
             "Style": 0
           },
           "Outline": {
-            "Blue": 16,
-            "Green": 24,
-            "Red": 154
+            "Blue": 30,
+            "Green": 43,
+            "Red": 230
           },
           "OutlineWidth": 1,
-          "ShowOutline": true,
+          "ShowOutline": false,
           "Text": {
             "Blue": 30,
             "Green": 43,
@@ -3777,12 +3777,12 @@
             "Style": 0
           },
           "Outline": {
-            "Blue": 16,
-            "Green": 24,
-            "Red": 154
+            "Blue": 30,
+            "Green": 43,
+            "Red": 230
           },
           "OutlineWidth": 1,
-          "ShowOutline": true,
+          "ShowOutline": false,
           "Text": {
             "Blue": 30,
             "Green": 43,
