@@ -15,6 +15,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 _Changes since the last version._
 
+### Changed
+- Redesigned Apple MacBook keyboard (`keyboards/Normal/apple_macbook/`) with smooth multi-vertex rounded corners, deeper matte jet-black keycaps (`#161618`) in a `#0A0A0C` well, full-height function row with Touch ID ring, and authentic Apple font hierarchy (`Segoe UI` Regular `12.5pt` main keys, `8.25pt`–`8.5pt` lowercase modifiers).
+
 ---
 
 ## [v1.5.0] — 2026-12-31 — tag v1.5.0 (8297c88) ✅ known good
