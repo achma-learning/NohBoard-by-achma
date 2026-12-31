@@ -8390,13 +8390,13 @@
       "KeyCodes": [
         37
       ],
-      "Text": "\u25c0",
+      "Text": "◀",
       "TextPosition": {
         "X": 662,
         "Y": 294
       },
       "ChangeOnCaps": false,
-      "ShiftText": "\u25c0"
+      "ShiftText": "◀"
     },
     {
       "__type": "KeyboardKey",
@@ -8502,13 +8502,13 @@
       "KeyCodes": [
         38
       ],
-      "Text": "\u25b2",
+      "Text": "▲",
       "TextPosition": {
         "X": 716,
         "Y": 282
       },
       "ChangeOnCaps": false,
-      "ShiftText": "\u25b2"
+      "ShiftText": "▲"
     },
     {
       "__type": "KeyboardKey",
@@ -8614,13 +8614,13 @@
       "KeyCodes": [
         40
       ],
-      "Text": "\u25bc",
+      "Text": "▼",
       "TextPosition": {
         "X": 716,
         "Y": 306
       },
       "ChangeOnCaps": false,
-      "ShiftText": "\u25bc"
+      "ShiftText": "▼"
     },
     {
       "__type": "KeyboardKey",
@@ -8726,13 +8726,13 @@
       "KeyCodes": [
         39
       ],
-      "Text": "\u25b6",
+      "Text": "▶",
       "TextPosition": {
         "X": 770,
         "Y": 294
       },
       "ChangeOnCaps": false,
-      "ShiftText": "\u25b6"
+      "ShiftText": "▶"
     }
   ],
   "Height": 331,
