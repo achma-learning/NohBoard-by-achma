@@ -1365,9 +1365,9 @@
         "__type": "KeyStyle",
         "Loose": {
           "Background": {
-            "Blue": 46,
-            "Green": 42,
-            "Red": 42
+            "Blue": 54,
+            "Green": 50,
+            "Red": 50
           },
           "BackgroundImageFileName": null,
           "Font": {
@@ -1421,9 +1421,9 @@
         "__type": "KeyStyle",
         "Loose": {
           "Background": {
-            "Blue": 46,
-            "Green": 42,
-            "Red": 42
+            "Blue": 54,
+            "Green": 50,
+            "Red": 50
           },
           "BackgroundImageFileName": null,
           "Font": {
@@ -1477,9 +1477,9 @@
         "__type": "KeyStyle",
         "Loose": {
           "Background": {
-            "Blue": 46,
-            "Green": 42,
-            "Red": 42
+            "Blue": 54,
+            "Green": 50,
+            "Red": 50
           },
           "BackgroundImageFileName": null,
           "Font": {
