@@ -3820,7 +3820,7 @@
       "KeyCodes": [
         81
       ],
-      "Text": "q",
+      "Text": "Q",
       "TextPosition": {
         "X": 113,
         "Y": 129
@@ -3936,7 +3936,7 @@
       "KeyCodes": [
         87
       ],
-      "Text": "w",
+      "Text": "W",
       "TextPosition": {
         "X": 167,
         "Y": 129
@@ -4052,7 +4052,7 @@
       "KeyCodes": [
         69
       ],
-      "Text": "e",
+      "Text": "E",
       "TextPosition": {
         "X": 221,
         "Y": 129
@@ -4168,7 +4168,7 @@
       "KeyCodes": [
         82
       ],
-      "Text": "r",
+      "Text": "R",
       "TextPosition": {
         "X": 275,
         "Y": 129
@@ -4284,7 +4284,7 @@
       "KeyCodes": [
         84
       ],
-      "Text": "t",
+      "Text": "T",
       "TextPosition": {
         "X": 329,
         "Y": 129
@@ -4400,7 +4400,7 @@
       "KeyCodes": [
         89
       ],
-      "Text": "y",
+      "Text": "Y",
       "TextPosition": {
         "X": 383,
         "Y": 129
@@ -4516,7 +4516,7 @@
       "KeyCodes": [
         85
       ],
-      "Text": "u",
+      "Text": "U",
       "TextPosition": {
         "X": 437,
         "Y": 129
@@ -4632,7 +4632,7 @@
       "KeyCodes": [
         73
       ],
-      "Text": "i",
+      "Text": "I",
       "TextPosition": {
         "X": 491,
         "Y": 129
@@ -4748,7 +4748,7 @@
       "KeyCodes": [
         79
       ],
-      "Text": "o",
+      "Text": "O",
       "TextPosition": {
         "X": 545,
         "Y": 129
@@ -4864,7 +4864,7 @@
       "KeyCodes": [
         80
       ],
-      "Text": "p",
+      "Text": "P",
       "TextPosition": {
         "X": 599,
         "Y": 129
@@ -4983,7 +4983,7 @@
       "Text": "[",
       "TextPosition": {
         "X": 653,
-        "Y": 129
+        "Y": 132
       },
       "ChangeOnCaps": false,
       "ShiftText": "{"
@@ -5099,7 +5099,7 @@
       "Text": "]",
       "TextPosition": {
         "X": 707,
-        "Y": 129
+        "Y": 132
       },
       "ChangeOnCaps": false,
       "ShiftText": "}"
@@ -5215,7 +5215,7 @@
       "Text": "\\",
       "TextPosition": {
         "X": 761,
-        "Y": 129
+        "Y": 132
       },
       "ChangeOnCaps": false,
       "ShiftText": "|"
@@ -5444,7 +5444,7 @@
       "KeyCodes": [
         65
       ],
-      "Text": "a",
+      "Text": "A",
       "TextPosition": {
         "X": 126,
         "Y": 183
@@ -5560,7 +5560,7 @@
       "KeyCodes": [
         83
       ],
-      "Text": "s",
+      "Text": "S",
       "TextPosition": {
         "X": 180,
         "Y": 183
@@ -5676,7 +5676,7 @@
       "KeyCodes": [
         68
       ],
-      "Text": "d",
+      "Text": "D",
       "TextPosition": {
         "X": 234,
         "Y": 183
@@ -5792,7 +5792,7 @@
       "KeyCodes": [
         70
       ],
-      "Text": "f",
+      "Text": "F",
       "TextPosition": {
         "X": 288,
         "Y": 183
@@ -5924,7 +5924,7 @@
       "KeyCodes": [
         71
       ],
-      "Text": "g",
+      "Text": "G",
       "TextPosition": {
         "X": 342,
         "Y": 183
@@ -6056,7 +6056,7 @@
       "KeyCodes": [
         72
       ],
-      "Text": "h",
+      "Text": "H",
       "TextPosition": {
         "X": 396,
         "Y": 183
@@ -6172,7 +6172,7 @@
       "KeyCodes": [
         74
       ],
-      "Text": "j",
+      "Text": "J",
       "TextPosition": {
         "X": 450,
         "Y": 183
@@ -6288,7 +6288,7 @@
       "KeyCodes": [
         75
       ],
-      "Text": "k",
+      "Text": "K",
       "TextPosition": {
         "X": 504,
         "Y": 183
@@ -6404,7 +6404,7 @@
       "KeyCodes": [
         76
       ],
-      "Text": "l",
+      "Text": "L",
       "TextPosition": {
         "X": 558,
         "Y": 183
@@ -6523,7 +6523,7 @@
       "Text": ";",
       "TextPosition": {
         "X": 612,
-        "Y": 183
+        "Y": 186
       },
       "ChangeOnCaps": false,
       "ShiftText": ":"
@@ -6639,7 +6639,7 @@
       "Text": "'",
       "TextPosition": {
         "X": 666,
-        "Y": 183
+        "Y": 186
       },
       "ChangeOnCaps": false,
       "ShiftText": "\""
@@ -6984,7 +6984,7 @@
       "KeyCodes": [
         90
       ],
-      "Text": "z",
+      "Text": "Z",
       "TextPosition": {
         "X": 154,
         "Y": 237
@@ -7100,7 +7100,7 @@
       "KeyCodes": [
         88
       ],
-      "Text": "x",
+      "Text": "X",
       "TextPosition": {
         "X": 208,
         "Y": 237
@@ -7216,7 +7216,7 @@
       "KeyCodes": [
         67
       ],
-      "Text": "c",
+      "Text": "C",
       "TextPosition": {
         "X": 262,
         "Y": 237
@@ -7332,7 +7332,7 @@
       "KeyCodes": [
         86
       ],
-      "Text": "v",
+      "Text": "V",
       "TextPosition": {
         "X": 316,
         "Y": 237
@@ -7484,7 +7484,7 @@
       "KeyCodes": [
         66
       ],
-      "Text": "b",
+      "Text": "B",
       "TextPosition": {
         "X": 370,
         "Y": 237
@@ -7600,7 +7600,7 @@
       "KeyCodes": [
         78
       ],
-      "Text": "n",
+      "Text": "N",
       "TextPosition": {
         "X": 424,
         "Y": 237
@@ -7716,7 +7716,7 @@
       "KeyCodes": [
         77
       ],
-      "Text": "m",
+      "Text": "M",
       "TextPosition": {
         "X": 478,
         "Y": 237
@@ -10207,7 +10207,7 @@
       "ShiftText": ""
     }
   ],
-  "Height": 370,
+  "Height": 378,
   "Version": 2,
   "Width": 838
 }

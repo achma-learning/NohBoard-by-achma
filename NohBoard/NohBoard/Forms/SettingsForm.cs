@@ -80,6 +80,7 @@ namespace ThoNohT.NohBoard.Forms
             this.chkFollowShiftCapsSensitive.Enabled = !this.rdbFollowKeystate.Checked;
             this.chkFollowShiftCapsInsensitive.Checked = GlobalSettings.Settings.FollowShiftForCapsInsensitive;
             this.chkFollowShiftCapsSensitive.Checked = GlobalSettings.Settings.FollowShiftForCapsSensitive;
+            this.chkAlwaysUppercase.Checked = GlobalSettings.Settings.AlwaysUppercase;
 
             this.chkMouseFromCenter.Checked = GlobalSettings.Settings.MouseFromCenter;
 
@@ -127,6 +128,10 @@ namespace ThoNohT.NohBoard.Forms
                 "When Always show capitalized or lower-case letters is selected, checking this means the shift " + nl +
                 "key is still used to shift to the alternate text on the element, for all elements that are " + nl +
                 "sensitive to caps lock.");
+            tooltip.SetToolTip(
+                this.chkAlwaysUppercase,
+                "Always render alpha key legends (A-Z) in uppercase regardless of Caps Lock or Shift state." + nl +
+                "Uncheck to restore dynamic lowercase/uppercase behavior.");
 
             tooltip.SetToolTip(
                 this.chkMouseFromCenter,
@@ -166,6 +171,7 @@ namespace ThoNohT.NohBoard.Forms
                     : CapitalizationMethod.Capitalize;
             GlobalSettings.Settings.FollowShiftForCapsInsensitive = this.chkFollowShiftCapsInsensitive.Checked;
             GlobalSettings.Settings.FollowShiftForCapsSensitive = this.chkFollowShiftCapsSensitive.Checked;
+            GlobalSettings.Settings.AlwaysUppercase = this.chkAlwaysUppercase.Checked;
 
             GlobalSettings.Settings.MouseFromCenter = this.chkMouseFromCenter.Checked;
 

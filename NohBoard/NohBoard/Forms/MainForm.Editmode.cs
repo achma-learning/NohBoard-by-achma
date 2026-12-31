@@ -19,6 +19,7 @@ namespace ThoNohT.NohBoard.Forms
 {
     using Extra;
     using Hooking;
+    using Hooking.Interop;
     using Keyboard;
     using Keyboard.ElementDefinitions;
     using Keyboard.Styles;
@@ -503,6 +504,11 @@ namespace ThoNohT.NohBoard.Forms
             if (this.highlightedDefinition != null) return;
 
             GlobalSettings.Settings.UpdateDefinition(GlobalSettings.CurrentDefinition.AddElement(definition), true);
+
+            if (definition is KeyboardKeyDefinition)
+                HookManager.EnableKeyboardHook();
+            else
+                HookManager.EnableMouseHook();
 
             this.ResetBackBrushes();
         }

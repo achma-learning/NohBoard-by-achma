@@ -1876,7 +1876,7 @@
           "BackgroundImageFileName": null,
           "Font": {
             "FontFamily": "Segoe UI",
-            "Size": 7.5,
+            "Size": 8.5,
             "Style": 1
           },
           "Outline": {
@@ -1901,7 +1901,7 @@
           "BackgroundImageFileName": null,
           "Font": {
             "FontFamily": "Segoe UI",
-            "Size": 7.5,
+            "Size": 8.5,
             "Style": 1
           },
           "Outline": {
@@ -2044,7 +2044,7 @@
           "BackgroundImageFileName": null,
           "Font": {
             "FontFamily": "Segoe UI",
-            "Size": 7.5,
+            "Size": 8.5,
             "Style": 1
           },
           "Outline": {
@@ -2069,7 +2069,7 @@
           "BackgroundImageFileName": null,
           "Font": {
             "FontFamily": "Segoe UI",
-            "Size": 7.5,
+            "Size": 8.5,
             "Style": 1
           },
           "Outline": {
@@ -2104,9 +2104,9 @@
             "Style": 1
           },
           "Outline": {
-            "Blue": 16,
+            "Red": 153,
             "Green": 20,
-            "Red": 160
+            "Blue": 14
           },
           "OutlineWidth": 1,
           "ShowOutline": true,
@@ -2129,9 +2129,9 @@
             "Style": 1
           },
           "Outline": {
-            "Blue": 26,
-            "Green": 35,
-            "Red": 226
+            "Red": 153,
+            "Green": 20,
+            "Blue": 14
           },
           "OutlineWidth": 1,
           "ShowOutline": true,

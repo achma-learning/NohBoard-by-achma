@@ -106,7 +106,7 @@ namespace ThoNohT.NohBoard.Keyboard.ElementDefinitions
                 var shadowPoly = new Point[poly.Length];
                 for (var i = 0; i < poly.Length; i++)
                     shadowPoly[i] = new Point(poly[i].X, poly[i].Y + 2);
-                using (var shadowBrush = new SolidBrush(Color.FromArgb(85, 0, 0, 0)))
+                using (var shadowBrush = new SolidBrush(Color.FromArgb(80, 0, 0, 0)))
                     g.FillPolygon(shadowBrush, shadowPoly);
 
                 var c = (Color)subStyle.Background;
@@ -131,6 +131,25 @@ namespace ThoNohT.NohBoard.Keyboard.ElementDefinitions
             if (subStyle.ShowOutline)
                 using (var outlinePen = new Pen(subStyle.Outline, subStyle.OutlineWidth))
                     g.DrawPolygon(outlinePen, poly);
+
+            // Draw CapsLock LED indicator in the top-left corner of the CapsLock key (VK_CAPITAL = 20).
+            if (this.KeyCodes.Contains(20) && bbox.Width >= 24 && bbox.Height >= 20)
+            {
+                var ledX = bbox.X + 7;
+                var ledY = bbox.Y + 7;
+                if (capsLock)
+                {
+                    using (var glowBrush = new SolidBrush(Color.FromArgb(70, 52, 211, 153)))
+                        g.FillEllipse(glowBrush, ledX - 2, ledY - 2, 8, 8);
+                    using (var ledBrush = new SolidBrush(Color.FromArgb(52, 211, 153)))
+                        g.FillEllipse(ledBrush, ledX, ledY, 4, 4);
+                }
+                else
+                {
+                    using (var ledBrush = new SolidBrush(Color.FromArgb(42, 42, 46)))
+                        g.FillEllipse(ledBrush, ledX, ledY, 4, 4);
+                }
+            }
         }
 
         /// <summary>
@@ -380,6 +399,12 @@ namespace ThoNohT.NohBoard.Keyboard.ElementDefinitions
         /// <returns>The text to display for this key.</returns>
         private string GetText(bool shift, bool capsLock)
         {
+            if (GlobalSettings.Settings.AlwaysUppercase && this.ChangeOnCaps)
+            {
+                var upperText = string.IsNullOrEmpty(this.ShiftText) ? this.Text : this.ShiftText;
+                return upperText?.ToUpperInvariant() ?? string.Empty;
+            }
+
             if (GlobalSettings.Settings.Capitalization != CapitalizationMethod.FollowKeys)
             {
                 // Caps lock is set based on the capitalization method.
@@ -394,7 +419,12 @@ namespace ThoNohT.NohBoard.Keyboard.ElementDefinitions
             }
 
             var capitalize = this.ChangeOnCaps && (capsLock ^ shift) || !this.ChangeOnCaps && shift;
-            return capitalize ? this.ShiftText : this.Text;
+            if (capitalize) return this.ShiftText;
+
+            if (this.ChangeOnCaps && !string.IsNullOrEmpty(this.Text) && this.Text == this.ShiftText)
+                return this.Text.ToLowerInvariant();
+
+            return this.Text;
         }
 
         /// <summary>

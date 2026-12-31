@@ -487,7 +487,23 @@ namespace ThoNohT.NohBoard.Forms
                     "Failed to load settings");
             }
 
-            this.Location = new Point(GlobalSettings.Settings.X, GlobalSettings.Settings.Y);
+            var savedLocation = new Point(GlobalSettings.Settings.X, GlobalSettings.Settings.Y);
+            var isVisibleOnAnyScreen = Screen.AllScreens.Any(s =>
+            {
+                var area = s.WorkingArea;
+                // Require at least a 50x50 visible anchor inside an active screen's working area.
+                return area.IntersectsWith(new Rectangle(savedLocation.X, savedLocation.Y, 50, 50));
+            });
+
+            if (!isVisibleOnAnyScreen)
+            {
+                var primaryArea = Screen.PrimaryScreen.WorkingArea;
+                savedLocation = new Point(primaryArea.Left + 25, primaryArea.Top + 25);
+                GlobalSettings.Settings.X = savedLocation.X;
+                GlobalSettings.Settings.Y = savedLocation.Y;
+            }
+
+            this.Location = savedLocation;
             var title = GlobalSettings.Settings.WindowTitle;
 
             this.Text = string.IsNullOrWhiteSpace(title) ? $"NohBoard {Version.Get}" : title;

@@ -39,6 +39,11 @@ namespace ThoNohT.NohBoard.Extra
         private int? updateInterval;
 
         /// <summary>
+        /// Field for <see cref="AlwaysUppercase"/>.
+        /// </summary>
+        private bool? alwaysUppercase;
+
+        /// <summary>
         /// Indicates whether there were changes made to the definition since the last save or load action.
         /// Changes are tracked when undo history is pushed, and reset when a keyboard is loaded or saved.
         /// </summary>
@@ -178,6 +183,17 @@ namespace ThoNohT.NohBoard.Extra
         /// </summary>
         [DataMember]
         public bool FollowShiftForCapsSensitive { get; set; }
+
+        /// <summary>
+        /// Indicates whether alpha key legends (keys with <c>ChangeOnCaps</c>) are always rendered in uppercase
+        /// regardless of Caps Lock or Shift state. Defaults to <c>true</c>.
+        /// </summary>
+        [DataMember]
+        public bool AlwaysUppercase
+        {
+            get => this.alwaysUppercase ?? true;
+            set => this.alwaysUppercase = value;
+        }
 
         #endregion Capitalization
 

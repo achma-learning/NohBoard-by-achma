@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (C) 2016 by Eric Bataille <e.c.p.bataille@gmail.com>
 
 This program is free software: you can redistribute it and/or modify
@@ -55,7 +55,7 @@ namespace ThoNohT.NohBoard.Extra
         {
             if (!File.Exists(filename)) return null;
 
-            using (var fileStream = new FileStream(filename, FileMode.Open))
+            using (var fileStream = new FileStream(filename, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
             {
                 var serializer = new DataContractJsonSerializer(typeof(T));
                 using (var reader = JsonReaderWriterFactory.CreateJsonReader(

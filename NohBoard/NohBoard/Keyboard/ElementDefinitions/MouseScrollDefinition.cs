@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (C) 2016 by Eric Bataille <e.c.p.bataille@gmail.com>
 
 This program is free software: you can redistribute it and/or modify
@@ -78,12 +78,14 @@ namespace ThoNohT.NohBoard.Keyboard.ElementDefinitions
 
             // Draw the text
             g.SetClip(this.GetBoundingBox());
-            g.DrawString(text, subStyle.Font, new SolidBrush(subStyle.Text), (Point)txtPoint);
+            using (var textBrush = new SolidBrush(subStyle.Text))
+                g.DrawString(text, subStyle.Font, textBrush, (Point)txtPoint);
             g.ResetClip();
 
             // Draw the outline.
             if (subStyle.ShowOutline)
-                g.DrawPolygon(new Pen(subStyle.Outline, 1), this.Boundaries.ConvertAll<Point>(x => x).ToArray());
+                using (var outlinePen = new Pen(subStyle.Outline, subStyle.OutlineWidth))
+                    g.DrawPolygon(outlinePen, this.Boundaries.ConvertAll<Point>(x => x).ToArray());
         }
 
         #region Transformations

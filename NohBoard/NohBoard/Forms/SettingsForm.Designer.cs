@@ -65,6 +65,7 @@ namespace ThoNohT.NohBoard.Forms
             this.OkButton = new System.Windows.Forms.Button();
             this.CancelButton2 = new System.Windows.Forms.Button();
             this.CapitalizationGroup = new System.Windows.Forms.GroupBox();
+            this.chkAlwaysUppercase = new System.Windows.Forms.CheckBox();
             this.chkFollowShiftCapsSensitive = new System.Windows.Forms.CheckBox();
             this.lblFollowShift = new System.Windows.Forms.Label();
             this.chkFollowShiftCapsInsensitive = new System.Windows.Forms.CheckBox();
@@ -271,7 +272,7 @@ namespace ThoNohT.NohBoard.Forms
             // 
             // OkButton
             // 
-            this.OkButton.Location = new System.Drawing.Point(334, 330);
+            this.OkButton.Location = new System.Drawing.Point(334, 353);
             this.OkButton.Name = "OkButton";
             this.OkButton.Size = new System.Drawing.Size(75, 23);
             this.OkButton.TabIndex = 7;
@@ -282,7 +283,7 @@ namespace ThoNohT.NohBoard.Forms
             // CancelButton2
             // 
             this.CancelButton2.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.CancelButton2.Location = new System.Drawing.Point(253, 330);
+            this.CancelButton2.Location = new System.Drawing.Point(253, 353);
             this.CancelButton2.Name = "CancelButton2";
             this.CancelButton2.Size = new System.Drawing.Size(75, 23);
             this.CancelButton2.TabIndex = 6;
@@ -291,6 +292,7 @@ namespace ThoNohT.NohBoard.Forms
             // 
             // CapitalizationGroup
             // 
+            this.CapitalizationGroup.Controls.Add(this.chkAlwaysUppercase);
             this.CapitalizationGroup.Controls.Add(this.chkFollowShiftCapsSensitive);
             this.CapitalizationGroup.Controls.Add(this.lblFollowShift);
             this.CapitalizationGroup.Controls.Add(this.chkFollowShiftCapsInsensitive);
@@ -299,10 +301,20 @@ namespace ThoNohT.NohBoard.Forms
             this.CapitalizationGroup.Controls.Add(this.rdbFollowKeystate);
             this.CapitalizationGroup.Location = new System.Drawing.Point(10, 234);
             this.CapitalizationGroup.Name = "CapitalizationGroup";
-            this.CapitalizationGroup.Size = new System.Drawing.Size(396, 91);
+            this.CapitalizationGroup.Size = new System.Drawing.Size(396, 114);
             this.CapitalizationGroup.TabIndex = 8;
             this.CapitalizationGroup.TabStop = false;
             this.CapitalizationGroup.Text = "Capitalization of Keys";
+            // 
+            // chkAlwaysUppercase
+            // 
+            this.chkAlwaysUppercase.AutoSize = true;
+            this.chkAlwaysUppercase.Location = new System.Drawing.Point(10, 88);
+            this.chkAlwaysUppercase.Name = "chkAlwaysUppercase";
+            this.chkAlwaysUppercase.Size = new System.Drawing.Size(173, 17);
+            this.chkAlwaysUppercase.TabIndex = 6;
+            this.chkAlwaysUppercase.Text = "Always show uppercase legends";
+            this.chkAlwaysUppercase.UseVisualStyleBackColor = true;
             // 
             // chkFollowShiftCapsSensitive
             // 
@@ -411,7 +423,7 @@ namespace ThoNohT.NohBoard.Forms
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.CancelButton2;
-            this.ClientSize = new System.Drawing.Size(422, 366);
+            this.ClientSize = new System.Drawing.Size(422, 389);
             this.Controls.Add(this.GeneralGroup);
             this.Controls.Add(this.CapitalizationGroup);
             this.Controls.Add(this.CancelButton2);
@@ -455,6 +467,7 @@ namespace ThoNohT.NohBoard.Forms
         private System.Windows.Forms.Label lblToggleKey;
         private System.Windows.Forms.TextBox txtToggleKey;
         private GroupBox CapitalizationGroup;
+        private CheckBox chkAlwaysUppercase;
         private RadioButton rdbAlwaysLower;
         private RadioButton rdbAlwaysCaps;
         private RadioButton rdbFollowKeystate;
